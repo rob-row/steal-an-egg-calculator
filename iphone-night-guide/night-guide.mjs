@@ -48,7 +48,7 @@ function renderRecommendation(top, next) {
     recommendation.replaceChildren(
       highlight,
       element('p', `${top.localCity} · ${top.city} (${top.code})`, 'recommended-city'),
-      element('p', `まず、RoValraで ${top.city} のサーバーを探してみましょう。`, 'recommended-action'),
+      element('p', `${top.city} を候補に、参加人数の少ない部屋を探しましょう。`, 'recommended-action'),
     );
     return;
   }
@@ -126,7 +126,7 @@ function render(force = false) {
   if (gameData.observations === null) {
     recommendation.replaceChildren(
       element('h3', '地域情報を取得できませんでした', 'no-night'),
-      element('p', 'RoValraで表示される都市を、下の現地時刻と見比べてください。', 'recommended-action'),
+      element('p', 'サーバー一覧で地域がわかれば、下の現地時刻と見比べてください。', 'recommended-action'),
     );
     optionList.hidden = true;
     regionsHeading.textContent = '参考：掲載都市の現地時刻';

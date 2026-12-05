@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>【無料】RoValraで深夜のサーバーを探す｜iPhone × Steal an Egg</title>
-  <meta name="description" content="Steal an Eggで観測された都市から、今が深夜の国・地域を表示。拡張機能RoValraで少人数のサーバーを探すiPhone向けガイド。">
+  <title>深夜の少人数サーバー攻略｜Steal an Egg・iPhone / Android</title>
+  <meta name="description" content="Steal an Eggで今が深夜の地域と、卵を狙いやすい少人数サーバーの見分け方。iPhoneとAndroidの手順を切り替えられます。">
   <meta name="theme-color" content="#151334">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="【無料】RoValraで深夜のサーバーを探す">
-  <meta property="og:description" content="Steal an Eggで観測された都市から、今が深夜の国・地域をチェック。iPhoneでRoValraを試す手順も紹介します。">
+  <meta property="og:title" content="卵争奪戦は、入る部屋から。｜Steal an Egg">
+  <meta property="og:description" content="深夜の候補から少人数サーバーを探す。Steal an EggのiPhone・Android共通ガイド。">
   <meta property="og:image" content="https://rob-row.github.io/steal-an-egg-calculator/iphone-night-guide/assets/cover.webp">
   <link rel="icon" href="assets/openchat-icon.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="night-guide.mjs"></script>
+  <script type="module" src="platform-tabs.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#main">本文へ</a>
@@ -32,11 +33,10 @@
     <section id="top" class="hero" aria-labelledby="title">
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <div class="hero-label"><span class="game-name">STEAL AN EGG × IPHONE</span><span class="free">完全無料</span></div>
-          <h1 id="title"><strong>RoValraで</strong><span>深夜のサーバーを探す</span></h1>
-          <p>『卵を盗む』で観測された都市から、今が深夜の候補を表示します。拡張機能<strong>RoValra</strong>の「Region」で都市を選び、人数が少ないサーバーから探しましょう。</p>
-          <a class="button guide-button" href="#steps">iPhoneでの使い方</a>
-          <p class="compatibility">iPhone版Orionの拡張機能対応はベータです。指定サーバーへの参加は実機未確認です。</p>
+          <div class="hero-label"><span class="game-name">STEAL AN EGG</span><span class="platform-label">iPhone / Android</span></div>
+          <h1 id="title"><strong>卵争奪戦は、</strong><span>入る部屋から。</span></h1>
+          <p>世界の深夜を手がかりに、ライバルが少ないサーバーを探す。狙い目の見分け方から、スマホでの入り方まで。</p>
+          <a class="button guide-button" href="#steps">スマホ別の操作手順へ</a>
         </div>
         <section class="night-panel" id="now" aria-labelledby="now-heading">
           <div class="night-heading">
@@ -52,51 +52,118 @@
       </div>
     </section>
 
+    <section class="section wrap room-guide" id="room-guide" aria-labelledby="room-guide-heading">
+      <div class="section-heading">
+        <h2 id="room-guide-heading">狙い目は、人数が少なく動きの少ない部屋</h2>
+        <p>卵を取り合うゲームなので、同時に狙うプレイヤーが少ない部屋なら、自分のペースで動ける余地が増えます。深夜は探し始める地域を絞る目安です。</p>
+      </div>
+      <ol class="room-checks">
+        <li><strong>深夜の地域から探す</strong><span>「今のおすすめ」は、観測された都市のうち現地が00:00〜05:59の候補。サーバーの地域と、遊んでいる人の居住地は別です。</span></li>
+        <li><strong>人数の少ない順に見る</strong><span>まずは一覧で1〜3人程度の部屋から。深夜の候補が見つからなければ、地域を絞らず少人数の部屋を探します。</span></li>
+        <li><strong>入ったら活動とラグを確認</strong><span>卵の周りで取り合いが続く部屋や、操作の反応が遅い部屋なら次の候補へ。遠い地域でラグが大きければ、近い地域を優先します。</span></li>
+      </ol>
+      <p class="room-note">地域の表示は都市の現地時刻に基づきます。現在の人数はサーバー一覧で確かめてください。</p>
+    </section>
+
     <section class="section wrap" id="steps" aria-labelledby="steps-heading">
       <div class="section-heading">
-        <h2 id="steps-heading">iPhoneでRoValraを使う</h2>
-        <p><strong>iPhone版Orionの拡張機能はベータです。</strong> RoValraでの地域表示と、指定サーバーへの参加は、このガイドではiPhone実機で未確認です。</p>
+        <h2 id="steps-heading">スマホ別の操作手順</h2>
       </div>
-      <ol class="steps" role="list">
-        <li>
-          <span class="step-number" aria-hidden="true">1</span>
-          <div class="step-copy">
-            <h3>OrionでChrome拡張機能をオンにする</h3>
-            <p>Orionを入れ、右下の「…」→「設定」→「機能拡張」を開いて、Chrome拡張機能をオンにします。</p>
-            <div class="detail-links"><a href="https://apps.apple.com/jp/app/orion-browser-by-kagi/id1484498200">OrionをApp Storeで開く</a><a href="https://help.kagi.com/orion/browser-extensions/ios-ipados-extensions.html">Orion公式の手順</a></div>
-          </div>
-        </li>
-        <li>
-          <span class="step-number" aria-hidden="true">2</span>
-          <div class="step-copy">
-            <h3>RoValraを追加してアクセスを許可する</h3>
-            <p>ChromeウェブストアをOrionで開き、RoValraを追加します。「…」→「機能拡張」でオンになっていることを確認し、Robloxサイトへのアクセスを求められたら許可します。</p>
-            <div class="detail-links"><a href="https://chromewebstore.google.com/detail/rovalra-roblox-improved/njcickgebhnpgmoodjdgohkclfplejli">RoValraをChromeウェブストアで開く</a></div>
-          </div>
-        </li>
-        <li>
-          <span class="step-number" aria-hidden="true">3</span>
-          <div class="step-copy">
-            <h3>OrionでRoblox公式サイトにログインする</h3>
-            <p>OrionでSteal an Eggのゲームページを開いてログインします。サーバー欄が見つからなければ、アドレス欄のサイトアイコンから「デスクトップ用Webサイトを表示（Request Desktop Website）」を選びます。</p>
-            <div class="detail-links"><a href="https://www.roblox.com/ja/games/107778070777162/Steal-An-Egg">Roblox公式のゲームページ</a><a href="https://help.kagi.com/orion/features/website-settings.html#ios-website-settings">Orion公式の表示切り替え手順</a></div>
-          </div>
-        </li>
-        <li>
-          <span class="step-number" aria-hidden="true">4</span>
-          <div class="step-copy">
-            <h3>地域を選んで少人数のサーバーに入る</h3>
-            <p>「Servers（サーバー）」→「Region（地域）」を開き、「今のおすすめ」に出ている都市を選びます。候補がなければ、次の都市を試します。人数の少ないサーバーの「Join（参加）」を押し、Robloxアプリを開く確認が出たら「開く」を選びます。</p>
-            <div class="detail-links"><a href="https://www.rovalra.com/support/">RoValra公式の機能案内</a></div>
-          </div>
-        </li>
-      </ol>
+      <nav class="platform-tabs" aria-label="端末を選択">
+        <a class="platform-tab" id="tab-iphone" href="#iphone">iPhone</a>
+        <a class="platform-tab" id="tab-android" href="#android">Android</a>
+      </nav>
+
+      <section class="platform-panel" id="iphone" aria-labelledby="iphone-heading">
+        <header class="platform-heading">
+          <h3 id="iphone-heading">Orion ＋ RoValra</h3>
+          <p>iPhone版Orionの拡張機能対応はベータです。地域表示と指定サーバーへの参加はiPhone実機で未確認です。</p>
+        </header>
+        <ol class="steps" role="list">
+          <li>
+            <span class="step-number" aria-hidden="true">1</span>
+            <div class="step-copy">
+              <h3>OrionでChrome拡張機能をオンにする</h3>
+              <p>Orionを入れ、右下の「…」→「設定」→「機能拡張」を開いて、Chrome拡張機能をオンにします。</p>
+              <div class="detail-links"><a href="https://apps.apple.com/jp/app/orion-browser-by-kagi/id1484498200">OrionをApp Storeで開く</a><a href="https://help.kagi.com/orion/browser-extensions/ios-ipados-extensions.html">Orion公式の手順</a></div>
+            </div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">2</span>
+            <div class="step-copy">
+              <h3>RoValraを追加してアクセスを許可する</h3>
+              <p>ChromeウェブストアをOrionで開き、RoValraを追加します。「…」→「機能拡張」でオンになっていることを確認し、Robloxサイトへのアクセスを求められたら許可します。</p>
+              <div class="detail-links"><a href="https://chromewebstore.google.com/detail/rovalra-roblox-improved/njcickgebhnpgmoodjdgohkclfplejli">RoValraをChromeウェブストアで開く</a></div>
+            </div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">3</span>
+            <div class="step-copy">
+              <h3>OrionでRoblox公式サイトにログインする</h3>
+              <p>OrionでSteal an Eggのゲームページを開いてログインします。サーバー欄が見つからなければ、アドレス欄のサイトアイコンから「デスクトップ用Webサイトを表示（Request Desktop Website）」を選びます。</p>
+              <div class="detail-links"><a href="https://www.roblox.com/ja/games/107778070777162/Steal-An-Egg">Roblox公式のゲームページ</a><a href="https://help.kagi.com/orion/features/website-settings.html#ios-website-settings">Orion公式の表示切り替え手順</a></div>
+            </div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">4</span>
+            <div class="step-copy">
+              <h3>地域を選んで少人数のサーバーに入る</h3>
+              <p>「Servers（サーバー）」→「Region（地域）」を開き、「今のおすすめ」に出ている都市を選びます。候補がなければ、次の都市を試します。人数の少ないサーバーの「Join（参加）」を押し、Robloxアプリを開く確認が出たら「開く」を選びます。</p>
+              <div class="detail-links"><a href="https://www.rovalra.com/support/">RoValra公式の機能案内</a></div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="platform-panel" id="android" aria-labelledby="android-heading">
+        <header class="platform-heading">
+          <h3 id="android-heading">Firefox ＋ RoValra</h3>
+          <p>RoValraの配布ページにはFirefox Android対応と地域選択の機能が明記されています。指定サーバーへの参加はAndroid実機で未確認です。</p>
+        </header>
+        <ol class="steps" role="list">
+          <li>
+            <span class="step-number" aria-hidden="true">1</span>
+            <div class="step-copy">
+              <h3>FirefoxでRoValraを追加する</h3>
+              <p>Android版FirefoxでMozilla Add-onsを開き、作者が「Valra」のRoValraを追加します。</p>
+              <div class="detail-links"><a href="https://addons.mozilla.org/en-US/firefox/addon/rovalra-roblox-improved-/">RoValraの配布ページ</a><a href="https://support.mozilla.org/ja/kb/find-and-install-add-ons-firefox-android">Firefox公式の手順</a></div>
+            </div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">2</span>
+            <div class="step-copy">
+              <h3>FirefoxでRobloxのサーバー一覧を開く</h3>
+              <p>Firefoxでゲームページにログインし、「サーバー」を開きます。項目が見当たらないときは、Firefoxのメニューで「デスクトップサイト」をオンにします。</p>
+              <div class="detail-links"><a href="https://www.roblox.com/ja/games/107778070777162/Steal-An-Egg">Roblox公式のゲームページ</a><a href="https://support.mozilla.org/ja/kb/how-do-i-change-desktop-view-firefox-android">デスクトップサイトへの切り替え</a></div>
+            </div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">3</span>
+            <div class="step-copy">
+              <h3>人数を見て、参加する部屋を選ぶ</h3>
+              <p>RoValraの「Region（地域）」が表示されたら、上の「今のおすすめ」に出ている都市を選びます。その地域の少人数の部屋で「Join（参加）」を押し、確認が出たらRobloxアプリで開きます。</p>
+              <div class="detail-links"><a href="https://www.rovalra.com/support/">RoValra公式の機能案内</a></div>
+            </div>
+          </li>
+        </ol>
+        <div class="help-list">
+          <details>
+            <summary>BTRobloxを使う場合</summary>
+            <div class="detail-body">
+              <p>AntiBoomzのBTRobloxにはサーバーごとの地域やPingを表示する機能があります。使える環境では、Robloxの歯車から「BTR Settings」→「Advanced」を開き、<code>gamedetails.showServerRegion</code> を「Both」にして再読み込みします。</p>
+              <p>地域名が表示されたら候補都市と見比べ、少人数の部屋を手動で選びます。現行のAndroidでの動作は未確認です。</p>
+              <div class="detail-links"><a href="https://addons.mozilla.org/en-US/firefox/addon/btroblox/">BTRobloxの配布ページ</a><a href="https://github.com/AntiBoomz/BTRoblox/blob/master/js/pages/gamedetails.js#L482-L535">地域表示の開発元コード</a><a href="https://www.youtube.com/watch?v=qsllUgX7Q-0&amp;t=50s">地域表示の参考動画（PC、2026年6月）</a></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
       <div class="help-list">
         <details>
-          <summary>「Region」が出ないときはRobloxの人数順で探す</summary>
+          <summary>地域が見えないときは、Robloxの人数順で探す</summary>
           <div class="detail-body">
-            <p>Roblox標準の「サーバー」→「その他のサーバー」を開きます。並べ替えが表示されていれば、「Fewest Players（人数の少ない順）」または人数の「Ascending（昇順）」を選びます。</p>
-            <div class="detail-links"><a href="https://devforum.roblox.com/t/test-updates-to-server-list-page/3966648">Roblox公式のサーバー一覧案内</a></div>
+            <p>Robloxのゲーム画面で「サーバー」→「その他のサーバー」を開きます。「Sort By（並べ替え）」が表示されていれば「Fewest Players（人数の少ない順）」を選びます。拡張機能なしでも使える探し方です。</p>
+            <div class="detail-links"><a href="https://en.help.roblox.com/hc/en-us/articles/21416941036564-Recommendations-Search-and-Ranking-on-Roblox">Roblox公式の並べ替え案内</a></div>
           </div>
         </details>
       </div>
@@ -107,7 +174,7 @@
         <div class="section-heading">
           <h2 id="regions-heading">サーバー候補の現地時刻</h2>
           <p>一覧は現地時刻の早い順です。上の「今のおすすめ」では、現地が <strong>00:00〜05:59</strong> の候補を03:00に近い順に表示します。</p>
-          <p>時刻は端末の時計から換算し、夏時間も反映します。現在の空きと人数はRoValraで、放置中かどうかはゲーム内で確認してください。</p>
+          <p>時刻は端末の時計から換算し、夏時間も反映します。空きと人数はサーバー一覧で、プレイヤーの動きはゲーム内で確認してください。</p>
           <div class="detail-links"><a href="https://www.rovalra.com/">Powered by RoValra</a><a href="https://apis.rovalra.com/v1/datacenters/list">RoValraの掲載地域</a></div>
         </div>
         <div class="time-key">
