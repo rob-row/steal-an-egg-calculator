@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Steal an EggのTundraで、雪の結晶を欠片に交換して変異を入手する手順と、3種類の交換レート・倍率を確認できます。">
+  <title>Tundra攻略｜卵を盗む攻略・速報</title>
+  <link rel="stylesheet" href="../site.css">
+  <style>
+    .guide-page { padding-block: clamp(2rem, 6vw, 4rem); }
+    .guide-page h1, .guide-page h2, .guide-page h3 { margin: 0; line-height: 1.25; }
+    .guide-page p { margin: 0; }
+    .guide-intro, .guide-details { display: grid; gap: clamp(1.25rem, 4vw, 2.25rem); }
+    .guide-intro { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
+    .guide-intro-copy { display: grid; justify-items: start; gap: .9rem; }
+    .guide-intro h1 { font-size: clamp(2rem, 6vw, 3.7rem); }
+    .guide-intro-copy > p { max-width: 38rem; color: var(--muted, #bed0e5); }
+    .guide-art {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 1px solid var(--line, #344663);
+      border-radius: 1.25rem;
+    }
+    .guide-panel {
+      min-width: 0;
+      padding: clamp(1rem, 3vw, 1.65rem);
+      border: 1px solid var(--line, #344663);
+      border-radius: 1.25rem;
+      background: var(--panel, #121e32);
+    }
+    .guide-rates { margin-block: clamp(1.5rem, 4vw, 2.5rem) 1rem; }
+    .guide-panel h2 { font-size: clamp(1.3rem, 3vw, 1.65rem); }
+    .guide-panel h2 + p { margin-block: .55rem 1rem; color: var(--muted, #bed0e5); }
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    .guide-table th, .guide-table td {
+      padding: .7rem clamp(.25rem, 2vw, .75rem);
+      border-bottom: 1px solid var(--line, #344663);
+      text-align: center;
+    }
+    .guide-table th:first-child { padding-inline-start: 0; text-align: start; }
+    .guide-table th:last-child, .guide-table td:last-child { padding-inline-end: 0; }
+    .guide-table thead th { color: var(--muted, #bed0e5); font-size: .875rem; font-weight: 650; }
+    .guide-table thead span, .guide-name { display: block; white-space: nowrap; }
+    .guide-table td { white-space: nowrap; }
+    .guide-table td:last-child { color: var(--accent, #8fe6d8); font-weight: 750; }
+    .guide-name-en { display: block; color: var(--muted, #bed0e5); font-size: .875rem; font-weight: 500; }
+    .guide-example {
+      display: grid;
+      gap: .35rem;
+      margin-top: 1rem;
+      padding: .8rem 1rem;
+      border-inline-start: 3px solid var(--accent, #8fe6d8);
+      border-radius: .35rem;
+      background: rgba(123, 220, 213, .08);
+    }
+    .guide-example strong { color: var(--accent, #8fe6d8); white-space: nowrap; }
+    .guide-example p:last-child { color: var(--muted, #bed0e5); font-size: .9rem; }
+    .guide-details { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 1rem; }
+    .guide-steps { display: grid; gap: .75rem; margin: 1rem 0; padding-inline-start: 1.4rem; }
+    .guide-steps li { padding-inline-start: .2rem; }
+    .guide-steps li::marker { color: var(--accent, #8fe6d8); font-weight: 750; }
+    .guide-steps p, .guide-note p { color: var(--muted, #bed0e5); }
+    .guide-steps p { margin-block-start: .15rem; }
+    .guide-note p:last-child { margin-block: .75rem 0; }
+    .guide-footer { margin-top: 1.6rem; padding-block: .75rem; border-top: 1px solid var(--line, #344663); }
+    .guide-footer a { display: inline-block; padding-block: .55rem; color: var(--accent, #8fe6d8); }
+    @media (max-width: 42rem) {
+      .guide-intro, .guide-details { grid-template-columns: 1fr; }
+      .guide-art { max-height: 15rem; }
+    }
+    @media (max-width: 25rem) {
+      .guide-rates { padding-inline: .65rem; }
+      .guide-table th, .guide-table td { padding-inline: .2rem; }
+      .guide-table thead th { font-size: .8125rem; }
+      .guide-table tbody th, .guide-table tbody td { font-size: .875rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-nav wrap">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">❄</span>
+        <span>卵を盗む攻略・速報<small lang="en">Steal an Egg</small></span>
+      </a>
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <a href="../">ホーム</a>
+        <a href="../calculator/">計算機</a>
+        <a href="./" aria-current="page">Tundra攻略</a>
+      </nav>
+    </div>
+  </header>
+  <main class="guide-page wrap">
+    <section class="guide-intro" aria-labelledby="guide-title">
+      <div class="guide-intro-copy">
+        <h1 id="guide-title">Tundra攻略</h1>
+        <p>雪の結晶を変異ごとの欠片に交換し、必要な数を集めると変異を入手できます。3種類の交換レートと、手持ちの欠片を使った計算方法を確認できます。</p>
+        <a class="button primary" href="../calculator/">計算機を開く</a>
+      </div>
+      <img class="guide-art" src="../media/tundra-guide.webp" alt="" decoding="async">
+    </section>
+
+    <section class="guide-panel guide-rates" aria-labelledby="guide-rates-title">
+      <h2 id="guide-rates-title">変異ごとの交換レート</h2>
+      <p>雪の結晶から同じ種類の欠片を集め、変異1個分の必要数をそろえます。</p>
+      <table class="guide-table" aria-labelledby="guide-rates-title">
+        <thead>
+          <tr>
+            <th scope="col">変異</th>
+            <th scope="col"><span>欠片1個分</span><span>の雪</span></th>
+            <th scope="col"><span>変異1個分</span><span>の欠片</span></th>
+            <th scope="col">倍率</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="guide-name">アークティック</span><span class="guide-name-en" lang="en">Arctic</span></th>
+            <td>1個</td><td>650個</td><td>×2.8</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="guide-name">フロストバイト</span><span class="guide-name-en" lang="en">Frostbite</span></th>
+            <td>2個</td><td>400個</td><td>×3.0</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="guide-name">オーロラ</span><span class="guide-name-en" lang="en">Aurora</span></th>
+            <td>4個</td><td>300個</td><td>×3.2</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="guide-example">
+        <p>欠片も変異も0個なら、3種類を1個ずつそろえるのに<strong>雪の結晶2,650個</strong>が必要です。</p>
+        <p>雪の結晶の内訳は、アークティック650個、フロストバイト800個、オーロラ1,200個です。</p>
+      </div>
+    </section>
+
+    <div class="guide-details">
+      <section class="guide-panel" aria-labelledby="guide-steps-title">
+        <h2 id="guide-steps-title">手持ちに合わせて計画する</h2>
+        <ol class="guide-steps">
+          <li>
+            <strong>所持数を入力</strong>
+            <p>雪の結晶、各種類の欠片、所持済みの変異を計算機に入力します。</p>
+          </li>
+          <li>
+            <strong>入手したい変異数を決める</strong>
+            <p>「−」「＋」で調整できます。「交換後の変異を同数にそろえる」を使うと、所持済み分も含めて自動配分します。</p>
+          </li>
+          <li>
+            <strong>追加交換する欠片を確認</strong>
+            <p>変異ごとに使う手持ちの欠片、追加で必要な欠片、消費する雪を「計画の詳細」で確認します。</p>
+          </li>
+        </ol>
+      </section>
+      <aside class="guide-panel guide-note" aria-labelledby="guide-note-title">
+        <h2 id="guide-note-title">交換前にゲーム内を確認</h2>
+        <p>このガイドと計算機は上の交換レートを使っています。ゲームのアップデートで、必要な雪の結晶・欠片の数や変異の倍率が変わることがあります。</p>
+        <p>実際に交換する際は、ゲーム内の交換画面に表示される条件を優先してください。</p>
+      </aside>
+    </div>
+
+    <footer class="guide-footer">
+      <a href="https://line.me/ti/g2/Vex_W-nC8igstI2lNvJKBT44yi4Y3XBZ4LYG_g?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default">LINEオープンチャットを開く</a>
+    </footer>
+  </main>
+</body>
+</html>
