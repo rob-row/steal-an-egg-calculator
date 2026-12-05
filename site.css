@@ -38,6 +38,17 @@ html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 .button.secondary:hover { background: #243657; border-color: #b2cafa; }
 .button.compact { min-height: 2.55rem; padding: .47rem .93rem; font-size: .875rem; white-space: nowrap; }
 .section-label { color: var(--accent); font-size: .875rem; font-weight: 800; letter-spacing: .12em; line-height: 1.4; }
+.update-banner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(.8rem, 2.7vw, 1.8rem); margin-top: 1.1rem; padding: clamp(1rem, 2.6vw, 1.65rem); border: 1px solid #80704f; border-radius: 1rem; background: linear-gradient(110deg, #222039, #11223b 68%, #162944); }
+.update-summary { display: grid; gap: .35rem; }
+.update-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .7rem; color: #ddcfec; font-size: .86rem; }
+.update-meta span { color: #ffda98; font-weight: 850; letter-spacing: .09em; white-space: nowrap; }
+.update-meta time { white-space: nowrap; }
+.update-summary h2 { color: #fff; font-size: clamp(1.7rem, 4vw, 2.65rem); font-weight: 850; letter-spacing: -.035em; }
+.update-summary p:last-child { color: #dbe5f7; text-wrap: pretty; }
+.update-summary p:last-child span { display: inline-block; white-space: nowrap; }
+.update-summary strong { color: #ffda98; }
+.update-action.button.primary { gap: .45rem; background: #ffda98; color: #30210b; box-shadow: none; }
+.update-action.button.primary:hover { background: #ffedca; }
 .hero { isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; width: min(100% - 2.5rem, 76rem); margin: 1.25rem auto 0; border: 1px solid #334769; border-radius: 1.08rem; overflow: hidden; background: #0c1628; }
 .hero-art { grid-area: 1 / 1; width: 100%; height: auto; }
 .hero-inner { grid-area: 1 / 1; z-index: 1; justify-self: center; display: grid; justify-items: center; gap: .85rem; width: 74%; padding: clamp(1rem, 2.4vw, 2rem); border: 1px solid #f5c279aa; border-radius: 1rem; background: #130e23e8; text-align: center; box-shadow: 0 .8rem 2.4rem #050a1b45; }
@@ -146,6 +157,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
   .brand-logo { width: 2rem; height: 2rem; }
   .brand small { font-size: .7rem; }
   .button.compact { min-height: 2.2rem; padding: .38rem .63rem; font-size: .84rem; }
+  .update-banner { grid-template-columns: minmax(0, 1fr); margin-top: .8rem; }
+  .update-action { justify-self: start; }
   .night-promo { grid-template-columns: 1fr; }
   .night-promo-art { grid-row: 1; aspect-ratio: 2 / 1; height: auto; }
   .content-grid { grid-template-columns: 1fr; gap: .9rem; }
