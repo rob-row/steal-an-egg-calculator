@@ -68,8 +68,7 @@
     .guide-steps p, .guide-note p { color: var(--muted, #bed0e5); }
     .guide-steps p { margin-block-start: .15rem; }
     .guide-note p:last-child { margin-block: .75rem 0; }
-    .guide-footer { margin-top: 1.6rem; padding-block: .75rem; border-top: 1px solid var(--line, #344663); }
-    .guide-footer a { display: inline-block; padding-block: .55rem; color: var(--accent, #8fe6d8); }
+    .guide-community { margin-top: clamp(1.5rem, 4vw, 2.5rem); }
     @media (max-width: 42rem) {
       .guide-intro, .guide-details { grid-template-columns: 1fr; }
       .guide-art { max-height: 15rem; }
@@ -164,9 +163,21 @@
       </aside>
     </div>
 
-    <footer class="guide-footer">
-      <a href="https://line.me/ti/g2/Vex_W-nC8igstI2lNvJKBT44yi4Y3XBZ4LYG_g?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default">LINEオープンチャットを開く</a>
-    </footer>
+    <section class="community-panel guide-community" aria-labelledby="guide-community-title">
+      <div class="community-copy">
+        <p class="section-label">LINEオープンチャット</p>
+        <h2 id="guide-community-title">変異をそろえたら、次はレア卵を狙え。</h2>
+        <p>DIVINEの出現場所が画像付きで届く。海外勢の攻略や開発の動きも、次に何を狙うかのヒントに。</p>
+        <p class="community-name">卵を盗む攻略・速報｜Steal an Egg</p>
+      </div>
+      <div class="community-actions">
+        <a class="button primary" href="https://line.me/ti/g2/Vex_W-nC8igstI2lNvJKBT44yi4Y3XBZ4LYG_g?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default">LINEでDIVINE速報を受け取る</a>
+        <figure class="community-qr">
+          <img src="../line-openchat-qr.png" width="1280" height="1280" loading="lazy" decoding="async" alt="LINEオープンチャットの参加用QRコード">
+          <figcaption>別の端末からはQRで参加</figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
 </body>
 </html>
