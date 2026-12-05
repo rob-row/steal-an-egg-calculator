@@ -162,9 +162,10 @@ h1 strong { color: var(--bright); margin-block: .13em; }
 }
 .community-icon { width: 100%; border-radius: 50%; }
 .community-copy h2 { font-weight: 800; font-size: clamp(1.26rem, 2.7vw, 1.95rem); margin-bottom: .28rem; }
-.community-copy h2 span { display: inline-block; white-space: nowrap; }
+.community-tagline span { display: inline-block; white-space: nowrap; }
 .community-copy p:first-child { color: #b3defc; font-weight: 750; font-size: .9rem; margin-bottom: .4rem; }
 .community-copy p { color: #e0e8f5; }
+.community-copy .community-tagline { margin-bottom: .35rem; color: #fff; font-weight: 800; }
 .community-copy .community-room { margin-top: .55rem; color: #fff; font-size: clamp(.78rem, 3.4vw, .95rem); font-weight: 750; white-space: nowrap; }
 .line-button { margin-top: .7rem; background: #98ebae; color: #153b29; }
 .line-button:hover { background: #b8f8c8; }

@@ -48,7 +48,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 .hero h1 span { display: block; white-space: nowrap; }
 .hero h1 .openchat-headline { margin-top: .15em; color: #ffda98; font-size: .58em; letter-spacing: -.035em; }
 .hero-promise { color: #fff; font-size: clamp(1rem, 2.1vw, 1.28rem); font-weight: 820; }
-.hero-promise span { display: inline-block; white-space: nowrap; }
+.hero-promise span, .community-tagline span { display: inline-block; white-space: nowrap; }
 .hero-features { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem .45rem; margin: 0; padding: 0; list-style: none; font-size: clamp(.8rem, 1.45vw, .95rem); }
 .hero-features li { padding: .2rem .45rem; border: 1px solid #66869c81; border-radius: .4rem; background: #193047af; color: #e4f3ff; }
 .hero-actions { display: grid; justify-items: center; gap: .4rem; }
@@ -106,8 +106,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 .community-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 17rem); align-items: center; gap: clamp(1.6rem,4vw,4rem); padding: clamp(1.3rem,5vw,3.4rem); border: 1px solid #447777; border-radius: 1.15rem; background: radial-gradient(ellipse at 0% 0%,#193940,#101b31 72%); }
 .community-copy { display: grid; gap: .6rem; }
 .community-copy h2 { margin: 0; font-size: clamp(1.45rem, 3.5vw, 2.45rem); font-weight: 850; letter-spacing: -.045em; text-wrap: balance; }
+.community-tagline { color: var(--ink); font-size: clamp(1rem, 2.4vw, 1.22rem); font-weight: 800; }
+.community-signoff { display: inline-block; white-space: nowrap; }
 .community-name { color: #e6fffc; font-size: clamp(.75rem, 3.35vw, 1.125rem); font-weight: 850; line-height: 1.45; white-space: nowrap; }
-.community-panel p:not(.community-name,.section-label) { color: var(--muted); }
+.community-panel p:not(.community-name,.section-label,.community-tagline) { color: var(--muted); }
 .community-hint { font-size: .9rem; }
 .community-actions { display: grid; justify-items: center; gap: 1rem; text-align: center; min-width: 0; }
 .community-actions .button { padding-inline: .85rem; font-size: .94rem; }
