@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>【無料】RoValraで深夜のサーバーを探す｜iPhone × Steal an Egg</title>
+  <meta name="description" content="Steal an Eggで観測された都市から、今が深夜の国・地域を表示。拡張機能RoValraで少人数のサーバーを探すiPhone向けガイド。">
+  <meta name="theme-color" content="#151334">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="【無料】RoValraで深夜のサーバーを探す">
+  <meta property="og:description" content="Steal an Eggで観測された都市から、今が深夜の国・地域をチェック。iPhoneでRoValraを試す手順も紹介します。">
+  <meta property="og:image" content="https://rob-row.github.io/steal-an-egg-calculator/iphone-night-guide/assets/cover.webp">
+  <link rel="icon" href="assets/openchat-icon.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="night-guide.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="卵を盗む攻略・速報 トップページへ">
+        <img src="assets/openchat-icon.webp" width="36" height="36" alt="">
+        <span>卵を盗む攻略・速報</span>
+      </a>
+      <nav aria-label="ページ内ナビゲーション">
+        <a href="#now">今のおすすめ</a>
+        <a href="#steps">使い方</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section id="top" class="hero" aria-labelledby="title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="hero-label"><span class="game-name">STEAL AN EGG × IPHONE</span><span class="free">完全無料</span></div>
+          <h1 id="title"><strong>RoValraで</strong><span>深夜のサーバーを探す</span></h1>
+          <p>『卵を盗む』で観測された都市から、今が深夜の候補を表示します。拡張機能<strong>RoValra</strong>の「Region」で都市を選び、人数が少ないサーバーから探しましょう。</p>
+          <a class="button guide-button" href="#steps">iPhoneでの使い方</a>
+          <p class="compatibility">iPhone版Orionの拡張機能対応はベータです。指定サーバーへの参加は実機未確認です。</p>
+        </div>
+        <section class="night-panel" id="now" aria-labelledby="now-heading">
+          <div class="night-heading">
+            <h2 id="now-heading">今のおすすめ</h2>
+            <time id="japan-clock" aria-label="現在の日本時間" hidden></time>
+          </div>
+          <div id="recommendation"><p>『卵を盗む』の観測地域を確認しています。</p></div>
+          <ul class="night-options" id="night-options" aria-label="ほかのおすすめ地域" hidden></ul>
+          <noscript><p>候補を表示するにはJavaScriptを有効にしてください。</p></noscript>
+          <p class="region-status" id="region-status" role="status"></p>
+          <a class="dark-link" href="#regions">地域別の時刻を見る</a>
+        </section>
+      </div>
+    </section>
+
+    <section class="section wrap" id="steps" aria-labelledby="steps-heading">
+      <div class="section-heading">
+        <h2 id="steps-heading">iPhoneでRoValraを使う</h2>
+        <p><strong>iPhone版Orionの拡張機能はベータです。</strong> RoValraでの地域表示と、指定サーバーへの参加は、このガイドではiPhone実機で未確認です。</p>
+      </div>
+      <ol class="steps" role="list">
+        <li>
+          <span class="step-number" aria-hidden="true">1</span>
+          <div class="step-copy">
+            <h3>OrionでChrome拡張機能をオンにする</h3>
+            <p>Orionを入れ、右下の「…」→「設定」→「機能拡張」を開いて、Chrome拡張機能をオンにします。</p>
+            <div class="detail-links"><a href="https://apps.apple.com/jp/app/orion-browser-by-kagi/id1484498200">OrionをApp Storeで開く</a><a href="https://help.kagi.com/orion/browser-extensions/ios-ipados-extensions.html">Orion公式の手順</a></div>
+          </div>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">2</span>
+          <div class="step-copy">
+            <h3>RoValraを追加してアクセスを許可する</h3>
+            <p>ChromeウェブストアをOrionで開き、RoValraを追加します。「…」→「機能拡張」でオンになっていることを確認し、Robloxサイトへのアクセスを求められたら許可します。</p>
+            <div class="detail-links"><a href="https://chromewebstore.google.com/detail/rovalra-roblox-improved/njcickgebhnpgmoodjdgohkclfplejli">RoValraをChromeウェブストアで開く</a></div>
+          </div>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">3</span>
+          <div class="step-copy">
+            <h3>OrionでRoblox公式サイトにログインする</h3>
+            <p>OrionでSteal an Eggのゲームページを開いてログインします。サーバー欄が見つからなければ、アドレス欄のサイトアイコンから「デスクトップ用Webサイトを表示（Request Desktop Website）」を選びます。</p>
+            <div class="detail-links"><a href="https://www.roblox.com/ja/games/107778070777162/Steal-An-Egg">Roblox公式のゲームページ</a><a href="https://help.kagi.com/orion/features/website-settings.html#ios-website-settings">Orion公式の表示切り替え手順</a></div>
+          </div>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">4</span>
+          <div class="step-copy">
+            <h3>地域を選んで少人数のサーバーに入る</h3>
+            <p>「Servers（サーバー）」→「Region（地域）」を開き、「今のおすすめ」に出ている都市を選びます。候補がなければ、次の都市を試します。人数の少ないサーバーの「Join（参加）」を押し、Robloxアプリを開く確認が出たら「開く」を選びます。</p>
+            <div class="detail-links"><a href="https://www.rovalra.com/support/">RoValra公式の機能案内</a></div>
+          </div>
+        </li>
+      </ol>
+      <div class="help-list">
+        <details>
+          <summary>「Region」が出ないときはRobloxの人数順で探す</summary>
+          <div class="detail-body">
+            <p>Roblox標準の「サーバー」→「その他のサーバー」を開きます。並べ替えが表示されていれば、「Fewest Players（人数の少ない順）」または人数の「Ascending（昇順）」を選びます。</p>
+            <div class="detail-links"><a href="https://devforum.roblox.com/t/test-updates-to-server-list-page/3966648">Roblox公式のサーバー一覧案内</a></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="regions-section" id="regions" aria-labelledby="regions-heading">
+      <div class="section wrap regions-inner">
+        <div class="section-heading">
+          <h2 id="regions-heading">サーバー候補の現地時刻</h2>
+          <p>一覧は現地時刻の早い順です。上の「今のおすすめ」では、現地が <strong>00:00〜05:59</strong> の候補を03:00に近い順に表示します。</p>
+          <p>時刻は端末の時計から換算し、夏時間も反映します。現在の空きと人数はRoValraで、放置中かどうかはゲーム内で確認してください。</p>
+          <div class="detail-links"><a href="https://www.rovalra.com/">Powered by RoValra</a><a href="https://apis.rovalra.com/v1/datacenters/list">RoValraの掲載地域</a></div>
+        </div>
+        <div class="time-key">
+          <div class="time-scale" aria-hidden="true"></div>
+          <ul class="time-legend" aria-label="現地時刻の時間帯" role="list">
+            <li>深夜</li>
+            <li>朝</li>
+            <li>昼</li>
+            <li>夕方</li>
+            <li>夜</li>
+          </ul>
+        </div>
+        <div class="region-table" role="region" aria-label="地域別の現地時刻一覧" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">国・地域</th><th scope="col">RoValraの都市名</th><th scope="col" aria-sort="ascending">現地時刻</th></tr></thead>
+            <tbody id="region-rows"><tr><td colspan="3">現地時刻を計算しています。</td></tr></tbody>
+          </table>
+          <noscript><p>地域ごとの時刻を見るにはJavaScriptを有効にしてください。</p></noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="community">
+        <img class="community-icon" src="assets/openchat-icon.webp" width="112" height="112" alt="">
+        <div class="community-copy">
+          <p>LINE オープンチャット</p>
+          <h2>卵を盗む攻略・速報<span>｜<wbr>Steal an Egg</span></h2>
+          <p>ほかの攻略情報や最新の速報を見られます。</p>
+          <a class="button line-button" href="https://line.me/ti/g2/Vex_W-nC8igstI2lNvJKBT44yi4Y3XBZ4LYG_g?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default">LINEオープンチャットを開く</a>
+        </div>
+        <a class="qr" href="https://line.me/ti/g2/Vex_W-nC8igstI2lNvJKBT44yi4Y3XBZ4LYG_g?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" aria-label="QRコードの招待リンクを開く">
+          <img src="assets/community-qr.webp" alt="LINEオープンチャットの招待用QRコード" width="1280" height="1280" loading="lazy">
+        </a>
+      </div>
+      <div class="footnote">
+        <p>Steal an Eggの非公式ガイド</p>
+        <p><img src="assets/roburo-icon.webp" width="24" height="24" alt="">Powered by ロブ老</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
