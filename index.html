@@ -34,9 +34,10 @@
       <div class="update-summary">
         <p class="update-meta"><span>UPDATE 16</span><time datetime="2026-12-06T00:00:45.931+09:00">12月6日 0:00（日本時間）開始</time></p>
         <h2 id="update-16-heading">A Strange Chill</h2>
-        <p><strong>海外解析班の情報も押さえた最新攻略！</strong> <span>賞金首狩り、</span><wbr><span>隠しバンカー、</span><wbr><span>新DIVINE「Titan Zero」まで。</span></p>
+        <p class="update-meta"><span>最終更新</span><time datetime="2026-12-06T13:02:00+09:00" data-relative-update>12/6 13:02</time></p>
+        <p>金色のハッチの先にいる隠しボス<strong>「Black Ice Behemoth」</strong>と、奥の金庫の開け方を追記。</p>
       </div>
-      <a class="button primary update-action" href="./update-16/">Update 16の最新攻略を読む <span aria-hidden="true">›</span></a>
+      <a class="button primary update-action" href="./update-16/">新情報発見！ <span aria-hidden="true">›</span></a>
     </section>
 
     <section class="hero" aria-labelledby="hero-heading">
@@ -197,5 +198,31 @@
       });
     }
   </script>
+  <script id="update16-relative-script">
+(() => {
+  const timestamps = Array.from(document.querySelectorAll('time[data-relative-update]'),
+    node => ({ node, updatedAt: Date.parse(node.dateTime) }))
+    .filter(entry => Number.isFinite(entry.updatedAt));
+  if (!timestamps.length) return;
+
+  function updateLabels() {
+    const now = Date.now();
+    for (const { node, updatedAt } of timestamps) {
+      const minutes = Math.max(0, Math.floor((now - updatedAt) / 60000));
+      let label = 'たった今';
+      if (minutes >= 1440) label = Math.floor(minutes / 1440) + '日前';
+      else if (minutes >= 60) label = Math.floor(minutes / 60) + '時間前';
+      else if (minutes > 0) label = minutes + '分前';
+      node.textContent = label;
+    }
+  }
+
+  updateLabels();
+  window.setInterval(updateLabels, 15000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateLabels();
+  });
+})();
+</script>
 </body>
 </html>
