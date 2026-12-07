@@ -185,3 +185,27 @@ html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .001ms !important; }
 }
+
+.content-card.fusion-promo {
+  display: block;
+  margin-top: 1.1rem;
+  border-color: #7968a6;
+  background:
+    linear-gradient(90deg, #15172bf5 15%, #15172be3 44%, #15172b33),
+    url("./fusion/assets/fusion-ritual-hero.webp") right 57% / auto 16rem no-repeat,
+    #15172b;
+}
+.content-card.fusion-promo:hover { border-color: #c3aaff; }
+.fusion-promo .card-body { align-items: flex-start; padding: clamp(1rem, 3vw, 1.55rem); }
+.fusion-promo h2 { font-size: clamp(1.2rem, 3vw, 1.9rem); font-weight: 850; }
+.fusion-promo .card-body > p:not(.fusion-update) { max-width: 31rem; color: #e0def3; }
+.fusion-promo .fusion-update {
+  margin: 0 0 .48rem;
+  padding: .15rem .48rem;
+  border: 1px solid #a98de6;
+  border-radius: .45rem;
+  color: #f4eaff;
+  background: #463567;
+  letter-spacing: .04em;
+}
+.fusion-promo .card-action { color: #dcccff; }

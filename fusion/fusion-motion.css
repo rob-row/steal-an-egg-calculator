@@ -1,0 +1,212 @@
+.ritual-ornament { display: none; }
+.fusion-mode .intro {
+  --ritual-x: 75%;
+  --ritual-y: 45%;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(1480px, calc(100% - 2rem));
+  min-block-size: clamp(21rem, 35vw, 26rem);
+  margin-block: 1rem 1.2rem;
+  padding: 2rem clamp(2rem, 5vw, 5rem);
+  border: 1px solid #61507d;
+  border-radius: 1rem;
+  background:
+    linear-gradient(90deg, #0b0d20a6, #0b0d2055 43%, transparent 71%),
+    url("./assets/fusion-ritual-hero.webp") center 52% / cover no-repeat,
+    #121322;
+}
+.fusion-mode .intro h1 {
+  font-size: clamp(1.45rem, 5.4vw, 4.55rem);
+  font-weight: 850;
+  text-shadow: 0 .2rem 1.4rem #09081f;
+}
+.fusion-howto {
+  max-width: 31rem;
+  margin-top: .25rem;
+  padding: .18rem 0 .18rem .9rem;
+  border-left: 2px solid #b9a8fa;
+  color: #eef0ff;
+}
+.fusion-howto h2 {
+  margin: 0 0 .35rem;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  line-height: 1.4;
+}
+.fusion-howto ol {
+  display: grid;
+  gap: .16rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: clamp(.875rem, 2.15vw, 1rem);
+}
+.fusion-howto li::marker { color: #cbbdff; font-weight: 800; }
+.fusion-howto strong { white-space: nowrap; }
+.fusion-mode .ritual-ornament {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #d8bcff, transparent) top left / 6.5rem 1px,
+    linear-gradient(#d8bcff, transparent) top left / 1px 2.75rem,
+    linear-gradient(270deg, #c2a6ff, transparent) bottom right / 6.5rem 1px,
+    linear-gradient(0deg, #c2a6ff, transparent) bottom right / 1px 2.75rem;
+  background-repeat: no-repeat;
+}
+.ritual-ornament::before,
+.ritual-ornament::after {
+  content: "";
+  position: absolute;
+  left: var(--ritual-x);
+  top: var(--ritual-y);
+  pointer-events: none;
+}
+.ritual-ornament::before {
+  width: clamp(8rem, 24vw, 21rem);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #b39bff58, #825aff24 35%, transparent 68%);
+  animation: ritual-light 6s ease-in-out infinite alternate;
+}
+.ritual-ornament::after {
+  width: 2px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e4e3ff;
+  box-shadow: -4.2rem -1.9rem 2px 1px #a8acff, 3rem -4.2rem 4px 1px #9cddff, 6rem 2.2rem 4px #d8a7ff,
+    -6.4rem 5.25rem 4px #bfa9ff, 2.2rem 4.6rem 4px 1px #b48cf4, 7.9rem -2.7rem 4px #8dcaff,
+    -5.8rem -4.8rem 4px #be90ff, -1.5rem 6.6rem 3px #cea4ff, 4.75rem 6.15rem 4px #9d96ff;
+  animation: ritual-embers 8s ease-in-out infinite alternate;
+}
+@keyframes ritual-light {
+  from { transform: translate(-50%, -50%) scale(.88); opacity: .42; }
+  to { transform: translate(-50%, -50%) scale(1.18); opacity: .88; }
+}
+@keyframes ritual-embers {
+  from { transform: translateY(.9rem) scale(.96); opacity: .25; }
+  to { transform: translateY(-1.1rem) scale(1.07); opacity: .8; }
+}
+.fusion-motion-paused .ritual-ornament::before,
+.fusion-motion-paused .ritual-ornament::after { animation-play-state: paused; }
+.fusion-mode .jump { padding-top: 0; }
+.fusion-layout {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  align-items: start;
+  gap: .95rem;
+}
+.fusion-trial {
+  min-width: 0;
+  scroll-margin-top: .75rem;
+  padding: .85rem;
+  border: 1px solid var(--edge);
+  border-top: 2px solid var(--trial);
+  border-radius: 13px;
+  background: #0d1c2c;
+}
+.fusion-trial-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .6rem; margin: 0 0 .65rem; }
+.fusion-trial-title { margin: 0; color: var(--trial); font-size: clamp(1.16rem, 3.9vw, 1.48rem); line-height: 1.25; }
+.fusion-place { margin: 0; color: var(--muted); font-size: .85rem; }
+.fusion-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1.42;
+  border: 1px solid color-mix(in srgb, var(--trial) 25%, #1d3650);
+  border-radius: 9px;
+  background:
+    radial-gradient(ellipse at 50% 27%, #233457 0, transparent 49%),
+    radial-gradient(ellipse at 23% 77%, #19313f, transparent 40%),
+    radial-gradient(ellipse at 77% 77%, #192f35, transparent 40%),
+    #0a1827;
+}
+.fusion-aura,
+.fusion-particles { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.fusion-aura { z-index: 0; }
+.fusion-particles { z-index: 1; }
+.fusion-actor {
+  position: absolute;
+  z-index: 2;
+  left: var(--x);
+  top: var(--y);
+  width: 31%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.fusion-left { --x: 23%; --y: 75%; }
+.fusion-right { --x: 77%; --y: 75%; }
+.fusion-result { --x: 50%; --y: 25.5%; width: 33%; }
+
+.fusion-ingredients {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem;
+  list-style: none;
+  margin: .62rem 0 0;
+  padding: 0;
+}
+.fusion-ingredient {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .4rem;
+  min-width: 0;
+  font-size: .875rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.fusion-color {
+  flex: none;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: var(--particle-color);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--particle-color) 55%, transparent);
+}
+.fusion-recruit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: .8rem;
+  padding: .58rem .75rem;
+  border-color: color-mix(in srgb, var(--trial) 55%, var(--edge));
+  background: color-mix(in srgb, var(--trial) 16%, #112335);
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: normal;
+}
+.fusion-recruit:hover { border-color: var(--trial); }
+.fusion-reduced-note { display: none; color: var(--muted); font-size: .875rem; }
+
+@media (max-width: 560px) {
+  .fusion-mode .intro {
+    --ritual-x: 66%;
+    --ritual-y: 25%;
+    width: calc(100% - 1.25rem);
+    min-block-size: 0;
+    margin-top: .65rem;
+    padding: 10.25rem .85rem .95rem;
+    background:
+      linear-gradient(180deg, transparent 25%, #111225 64%),
+      url("./assets/fusion-ritual-hero.webp") 78% top / auto 13.75rem no-repeat,
+      #111225;
+  }
+  .fusion-mode .jump { flex-wrap: nowrap; overflow-x: auto; padding: .25rem .2rem .7rem; }
+  .fusion-mode .jump a { flex: 0 0 auto; }
+  .fusion-trial { padding: .68rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ritual-ornament::before { animation: none; transform: translate(-50%, -50%); opacity: .6; }
+  .ritual-ornament::after { animation: none; opacity: .55; }
+  .fusion-reduced-note { display: block; }
+}

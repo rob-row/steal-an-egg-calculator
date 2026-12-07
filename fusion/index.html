@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0a1522">
+  <title>儀式募集ジェネレータ｜卵を盗む攻略・速報</title>
+  <meta name="description" content="モンスターを選んで、出せる素材・Roblox ID・遊べる時間を1枚の募集画像に。Steal an Eggの儀式仲間をさがせます。">
+  <link rel="icon" href="./assets/openchat-icon.webp" type="image/webp">
+  <link rel="stylesheet" href="./gallery.css">
+  <link rel="stylesheet" href="./fusion-motion.css">
+  <link rel="stylesheet" href="./fusion-recruit.css">
+  <script src="./fusion-particles.js" defer></script>
+  <script src="./fusion-recruit-poster.js" defer></script>
+  <script src="./fusion-recruit.js" defer></script>
+  <script src="./fusion-motion.js" defer></script>
+  <script src="./gallery.js" defer></script>
+</head>
+<body class="fusion-mode">
+  <header class="top" id="top">
+    <div class="brand">
+      <a class="brand-home" href="../" aria-label="攻略トップに戻る">
+        <img class="brand-logo" src="./assets/openchat-icon.webp" alt="" width="112" height="112">
+      </a>
+      <div class="brand-name">
+        <p class="brand-community">
+          <span>LINEオープンチャット</span>
+          <span>コミュニティ公式サイト</span>
+        </p>
+        <p class="brand-title">
+          <strong>卵を盗む攻略・速報</strong>
+          <span lang="en">Steal an Egg</span>
+        </p>
+        <p class="brand-credit">
+          <img src="./assets/roburo-icon.webp" alt="" width="28" height="28">
+          <span>Powered by ロブ老</span>
+        </p>
+      </div>
+    </div>
+  </header>
+  <main>
+    <header class="intro wrap">
+      <div class="ritual-ornament" aria-hidden="true"></div>
+      <h1 id="page-heading">儀式募集ジェネレータ</h1>
+      <section class="fusion-howto" id="fusion-howto" aria-labelledby="fusion-howto-title">
+        <h2 id="fusion-howto-title">いっしょに遊ぶ人をさがそう</h2>
+        <ol>
+          <li>モンスターの<strong>「儀式を募集」</strong>を押す。</li>
+          <li>出せる素材と遊べる時間、<span lang="en">Roblox ID</span>を入れる。</li>
+          <li><strong>「画像を生成」</strong>を押して保存。LINEなどで送ろう。</li>
+        </ol>
+      </section>
+    </header>
+    <div class="wrap">
+      <nav class="jump" aria-label="儀式を選ぶ" id="jump"></nav>
+      <p id="load-status" class="status" role="status"></p>
+      <div id="recipes" class="recipes fusion-layout"></div>
+      <noscript>募集画像を作るにはJavaScriptを有効にしてください。</noscript>
+    </div>
+  </main>
+  <footer class="wrap footer" id="community">
+    <section class="community-panel" aria-labelledby="community-heading">
+      <div class="community-copy">
+        <p class="community-label">LINEオープンチャット</p>
+        <h2 id="community-heading">卵を盗む×AI</h2>
+        <p>DIVINEが出たら、モンスター名・出現場所・画像を自動通知。海外勢の攻略やアップデート情報も、<wbr><span class="community-signoff">ひとつのオプチャに。</span></p>
+        <p class="community-name">卵を盗む攻略・速報｜<span lang="en">Steal an Egg</span></p>
+        <p class="community-hint">参加後は「卵通知」のトークでLINEの通知をオンに。</p>
+      </div>
+      <div class="community-actions">
+        <a class="community-cta" href="https://line.me/ti/g2/Vex_W-nC8igstI2lNvJKBT44yi4Y3XBZ4LYG_g?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">LINEでDIVINE速報を受け取る</a>
+        <figure class="community-qr" id="community-qr">
+          <img src="../line-openchat-qr.png" width="1280" height="1280" loading="lazy" decoding="async" alt="LINEオープンチャットの参加用QRコード">
+          <figcaption>別の端末からはQRで参加</figcaption>
+        </figure>
+      </div>
+    </section>
+    <p class="asset-credit">モンスター画像の参照元は <a href="https://eggipedia.com/">Eggipedia</a> と <a href="https://eggping.com/">eggPing</a> です。</p>
+  </footer>
+  <dialog class="fusion-recruit-dialog" id="fusion-recruit-dialog" aria-labelledby="fusion-recruit-title">
+    <header class="fusion-recruit-header">
+      <h2 id="fusion-recruit-title"></h2>
+      <button type="button" id="fusion-recruit-close" class="control" autofocus>閉じる</button>
+    </header>
+    <form id="fusion-recruit-form">
+      <div class="fusion-recruit-layout">
+        <div class="fusion-recruit-fields">
+          <label for="fusion-recruit-player">
+            Roblox ID
+            <input id="fusion-recruit-player" type="text" maxlength="21" autocomplete="off"
+              autocapitalize="none" spellcheck="false" placeholder="例 @RobloxName" required>
+          </label>
+          <label for="fusion-recruit-time">
+            希望日時
+            <select id="fusion-recruit-time">
+              <option value="flexible">相談して決める</option>
+              <option value="now">今から</option>
+              <option value="scheduled">日時を指定する</option>
+            </select>
+          </label>
+          <label for="fusion-recruit-date" id="fusion-recruit-date-field" hidden>
+            日時（日本時間）
+            <input id="fusion-recruit-date" type="datetime-local" disabled>
+          </label>
+          <fieldset id="fusion-recruit-role-field">
+            <legend>募集主が出す素材</legend>
+            <div id="fusion-recruit-role-options" class="fusion-recruit-role-options"></div>
+          </fieldset>
+          <p id="fusion-recruit-both" class="fusion-recruit-both" hidden>募集主と相手がそれぞれ素材を2体ずつ持ち寄ります。</p>
+          <div class="fusion-recruit-comment">
+            <label for="fusion-recruit-comment">コメント（任意）</label>
+            <span id="fusion-recruit-comment-count">0 / 36文字</span>
+            <textarea id="fusion-recruit-comment" rows="2" data-max-length="36" autocomplete="off"
+              aria-describedby="fusion-recruit-comment-count" placeholder="例 はじめての人も歓迎！"></textarea>
+          </div>
+        </div>
+        <figure class="fusion-recruit-preview">
+          <figcaption>募集画像のプレビュー</figcaption>
+          <div class="fusion-recruit-preview-frame">
+            <p id="fusion-recruit-preview-state" role="status">画像を準備しています。</p>
+            <canvas id="fusion-recruit-poster" width="1080" height="1350" role="img" hidden></canvas>
+            <img id="fusion-recruit-output-image" width="1080" height="1350" alt="" hidden>
+          </div>
+        </figure>
+      </div>
+      <footer class="fusion-recruit-actions">
+        <p id="fusion-recruit-message" role="status"></p>
+        <button class="control fusion-recruit-submit" id="fusion-recruit-submit" type="submit" disabled>画像を生成</button>
+        <a class="control fusion-recruit-download" id="fusion-recruit-download" download hidden>画像を保存</a>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>

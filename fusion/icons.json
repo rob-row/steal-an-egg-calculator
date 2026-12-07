@@ -1,0 +1,272 @@
+{
+  "equinox": {
+    "path": "./assets/equinox/equinox.webp",
+    "size": [
+      480,
+      480
+    ],
+    "bounds": [
+      80,
+      29,
+      400,
+      451
+    ],
+    "angle": "斜め前",
+    "kind": "ゲームモデル画像",
+    "source": "Eggipedia",
+    "url": "https://eggipedia.com/pets/equinox",
+    "note": "元画像の透過と発光を保ち、アイコン表示のときに余白とキャラクターの位置をそろえています。"
+  },
+  "pegasus": {
+    "path": "./assets/pegasus/pegasus.webp",
+    "size": [
+      480,
+      480
+    ],
+    "bounds": [
+      47,
+      29,
+      432,
+      451
+    ],
+    "angle": "斜め前",
+    "kind": "ゲームモデル画像",
+    "source": "Eggipedia",
+    "url": "https://eggipedia.com/pets/pegasus",
+    "note": "元画像の透過と発光を保ち、アイコン表示のときに余白とキャラクターの位置をそろえています。"
+  },
+  "skeleton-horse": {
+    "path": "./assets/skeleton-horse/skeleton-horse.webp",
+    "size": [
+      480,
+      480
+    ],
+    "bounds": [
+      118,
+      29,
+      361,
+      451
+    ],
+    "angle": "斜め前",
+    "kind": "ゲームモデル画像",
+    "source": "Eggipedia",
+    "url": "https://eggipedia.com/pets/skeleton-horse",
+    "note": "元画像の透過と発光を保ち、アイコン表示のときに余白とキャラクターの位置をそろえています。"
+  },
+  "aetheron": {
+    "path": "./assets/aetheron/aetheron.webp",
+    "size": [
+      480,
+      480
+    ],
+    "bounds": [
+      29,
+      62,
+      451,
+      417
+    ],
+    "angle": "ほぼ正面",
+    "kind": "ゲームモデル画像",
+    "source": "Eggipedia",
+    "url": "https://eggipedia.com/pets/aetheron",
+    "note": "元画像の透過と発光を保ち、アイコン表示のときに余白とキャラクターの位置をそろえています。"
+  },
+  "archangel": {
+    "path": "./assets/archangel/archangel.webp",
+    "size": [
+      480,
+      480
+    ],
+    "bounds": [
+      29,
+      43,
+      451,
+      436
+    ],
+    "angle": "正面",
+    "kind": "ゲームモデル画像",
+    "source": "Eggipedia",
+    "url": "https://eggipedia.com/pets/archangel",
+    "note": "元画像の透過と発光を保ち、アイコン表示のときに余白とキャラクターの位置をそろえています。"
+  },
+  "world-burner": {
+    "path": "./assets/world-burner/world-burner.webp",
+    "size": [
+      480,
+      480
+    ],
+    "bounds": [
+      29,
+      94,
+      451,
+      385
+    ],
+    "angle": "正面",
+    "kind": "ゲームモデル画像",
+    "source": "Eggipedia",
+    "url": "https://eggipedia.com/pets/world-burner",
+    "note": "元画像の透過と発光を保ち、アイコン表示のときに余白とキャラクターの位置をそろえています。"
+  },
+  "spirit-world-guardian": {
+    "path": "./assets/spirit-world-guardian/icon-512.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      30,
+      25,
+      482,
+      486
+    ],
+    "angle": "斜め前",
+    "kind": "ゲームモデル画像",
+    "source": "eggPing",
+    "url": "https://eggping.com/pets/spirit-world-guardian",
+    "note": "元画像の透過と発光を保ち、アイコン表示のときに余白とキャラクターの位置をそろえています。"
+  },
+  "celestial-sunlion": {
+    "path": "./assets/celestial-sunlion/icon-512.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      44,
+      25,
+      468,
+      486
+    ],
+    "angle": "斜め前",
+    "kind": "ゲームモデル画像",
+    "source": "eggPing",
+    "url": "https://eggping.com/pets/celestial-sunlion",
+    "note": "元画像の透過と発光を保ち、アイコン表示のときに余白とキャラクターの位置をそろえています。"
+  },
+  "royal-skywhale": {
+    "path": "./assets/royal-skywhale/icon-512.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      26,
+      124,
+      487,
+      486
+    ],
+    "angle": "斜め前",
+    "kind": "ゲームモデル画像",
+    "source": "eggPing",
+    "url": "https://eggping.com/pets/royal-skywhale",
+    "note": "元画像の透過と発光を保ち、アイコン表示のときに余白とキャラクターの位置をそろえています。"
+  },
+  "xenorath": {
+    "path": "./assets/xenorath/icon-512.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      43,
+      25,
+      469,
+      486
+    ],
+    "angle": "正面",
+    "kind": "ゲームモデル画像",
+    "source": "eggPing",
+    "url": "https://eggping.com/pets/xenorath",
+    "note": "元画像の透過と発光を保ち、アイコン表示のときに余白とキャラクターの位置をそろえています。"
+  },
+  "obsidian-rex": {
+    "path": "./assets/obsidian-rex/icon-512.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      26,
+      56,
+      487,
+      486
+    ],
+    "angle": "斜め前",
+    "kind": "ゲームモデル画像",
+    "source": "eggPing",
+    "url": "https://eggping.com/pets/obsidian-rex",
+    "note": "元画像の透過と発光を保ち、アイコン表示のときに余白とキャラクターの位置をそろえています。"
+  },
+  "nebuloth-kraken": {
+    "path": "./assets/nebuloth-kraken/icon-512.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      26,
+      96,
+      487,
+      486
+    ],
+    "angle": "正面",
+    "kind": "ゲームモデル画像",
+    "source": "eggPing",
+    "url": "https://eggping.com/pets/nebuloth-kraken",
+    "note": "元画像の透過と発光を保ち、アイコン表示のときに余白とキャラクターの位置をそろえています。"
+  },
+  "prismatic-behemoth": {
+    "path": "./assets/prismatic-behemoth/icon-512.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      26,
+      150,
+      487,
+      486
+    ],
+    "angle": "斜め前",
+    "kind": "ゲームモデル画像",
+    "source": "eggPing",
+    "url": "https://eggping.com/pets/prismatic-behemoth",
+    "note": "元画像の透過と発光を保ち、アイコン表示のときに余白とキャラクターの位置をそろえています。"
+  },
+  "the-abominable": {
+    "path": "./assets/the-abominable/icon-512.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      46,
+      25,
+      466,
+      486
+    ],
+    "angle": "斜め前",
+    "kind": "ゲームモデル画像",
+    "source": "eggPing",
+    "url": "https://eggping.com/pets/the-abominable",
+    "note": "元画像の透過と発光を保ち、アイコン表示のときに余白とキャラクターの位置をそろえています。"
+  },
+  "king-prismtusk": {
+    "path": "./assets/king-prismtusk/icon-512.webp",
+    "size": [
+      512,
+      512
+    ],
+    "bounds": [
+      26,
+      44,
+      487,
+      486
+    ],
+    "angle": "斜め前",
+    "kind": "ゲームモデル画像",
+    "source": "eggPing",
+    "url": "https://eggping.com/pets/king-prismtusk",
+    "note": "元画像の透過と発光を保ち、アイコン表示のときに余白とキャラクターの位置をそろえています。"
+  }
+}
