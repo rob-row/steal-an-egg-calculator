@@ -100,7 +100,7 @@ body:has(#fusion-recruit-dialog[open]) { overflow: hidden; }
 .fusion-recruit-preview-frame {
   display: grid;
   place-items: center;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1080 / 1512;
   width: 100%;
   max-width: 23rem;
   box-sizing: border-box;

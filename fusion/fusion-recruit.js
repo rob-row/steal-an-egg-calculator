@@ -96,7 +96,7 @@ function createFusionRecruitDialog(icons, onVisibilityChange) {
   }
 
   function render(request) {
-    const { recipe, portraits, communityLogo, creatorIcon } = request;
+    const { recipe, portraits, communityLogo, creatorIcon, bannerArt } = request;
     const materials = recipe.materials.map(([, , name]) => name);
     const chosen = Number(roleOptions.querySelector("input:checked")?.value ?? 0);
     const own = recipe.eachNeedsBoth ? materials : [materials[chosen]];
@@ -105,8 +105,8 @@ function createFusionRecruitDialog(icons, onVisibilityChange) {
     const playerId = user ? "@" + user : "";
     const when = whenText();
     const comment = commentCharacters(commentInput.value.trim().replace(/\s+/g, " "));
-    drawFusionRecruitPoster(canvas, { recipe, portraits, communityLogo, creatorIcon, playerId, when, comment, own, partner });
-    canvas.setAttribute("aria-label", recipe.jp + "の募集画像。募集主が出す素材 " + own.join(" と ")
+    drawFusionRecruitPoster(canvas, { recipe, portraits, communityLogo, creatorIcon, bannerArt, playerId, when, comment, own, partner });
+    canvas.setAttribute("aria-label", "儀式募集。" + recipe.jp + "の募集画像。募集主が出す素材 " + own.join(" と ")
       + "。相手にお願いする素材 " + partner.join(" と ") + "。希望日時 " + when
       + "。Roblox ID " + (playerId || "入力待ち") + "。"
       + (comment.length ? "コメント " + comment.join("") + "。" : "")
@@ -219,15 +219,17 @@ function createFusionRecruitDialog(icons, onVisibilityChange) {
     onVisibilityChange();
     try {
       const ids = [recipe.id, ...recipe.materials.map(([id]) => id)];
-      const [portraits, communityLogo, creatorIcon] = await Promise.all([
+      const [portraits, communityLogo, creatorIcon, bannerArt] = await Promise.all([
         Promise.all(ids.map(loadPortrait)),
         loadImage("./assets/openchat-icon.webp"),
-        loadImage("./assets/roburo-icon.webp")
+        loadImage("./assets/roburo-icon.webp"),
+        loadImage("./assets/recruit-banner.webp").catch(() => null)
       ]);
       if (active !== request || !dialog.open) return;
       request.portraits = portraits;
       request.communityLogo = communityLogo;
       request.creatorIcon = creatorIcon;
+      request.bannerArt = bannerArt;
       render(request);
       canvas.hidden = false;
       previewState.hidden = true;

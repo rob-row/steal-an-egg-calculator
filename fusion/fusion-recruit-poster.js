@@ -2,7 +2,9 @@
   "use strict";
 
   const width = 1080;
-  const height = 1350;
+  const bannerOffset = 126;
+  const meetingExtra = 36;
+  const height = 1350 + bannerOffset + meetingExtra;
   const font = '"Hiragino Sans","Yu Gothic UI",Meiryo,system-ui,sans-serif';
   const white = "#f3fbff";
   const muted = "#aec4d7";
@@ -23,14 +25,17 @@
       align = "left", baseline = "middle", weight = 700 } = options;
     if (!value) return;
     let fittingSize = size;
-    ctx.font = weight + " " + fittingSize + "px " + font;
-    while (fittingSize > minSize && ctx.measureText(value).width > maxWidth) {
-      fittingSize -= 1;
-      ctx.font = weight + " " + fittingSize + "px " + font;
-    }
-    ctx.fillStyle = fill;
     ctx.textAlign = align;
     ctx.textBaseline = baseline;
+    ctx.font = weight + " " + fittingSize + "px " + font;
+    let metrics = ctx.measureText(value);
+    while (fittingSize > minSize &&
+      Math.max(metrics.width, metrics.actualBoundingBoxLeft + metrics.actualBoundingBoxRight) > maxWidth) {
+      fittingSize -= 1;
+      ctx.font = weight + " " + fittingSize + "px " + font;
+      metrics = ctx.measureText(value);
+    }
+    ctx.fillStyle = fill;
     ctx.fillText(value, x, y, maxWidth);
   }
 
@@ -106,20 +111,38 @@
     shine(ctx, 930, 98, 540, accent, .16);
     shine(ctx, 64, 960, 650, aqua, .08);
 
-    panel(ctx, 30, 29, 1020, 1292, 35, null, tint(aqua, .26));
+    panel(ctx, 30, 29, 1020, height - 58, 35, null, tint(aqua, .26));
     rule(ctx, 65, 29, 264, 29, tint(aqua, .85), 3);
-    rule(ctx, 815, 1321, 1015, 1321, tint(accent, .7), 3);
+    rule(ctx, 815, height - 29, 1015, height - 29, tint(accent, .7), 3);
+  }
+
+  function recruitBanner(ctx, art) {
+    const x = 64;
+    const y = 54;
+    const w = 952;
+    const h = 142;
+    ctx.save();
+    panel(ctx, x, y, w, h, 25, "#101d35");
+    ctx.clip();
+    if (art?.naturalWidth) {
+      const scale = Math.max(w / art.naturalWidth, h / art.naturalHeight);
+      const sourceWidth = w / scale;
+      const sourceHeight = h / scale;
+      ctx.drawImage(art, (art.naturalWidth - sourceWidth) / 2, (art.naturalHeight - sourceHeight) / 2,
+        sourceWidth, sourceHeight, x, y, w, h);
+    }
+    write(ctx, "儀式募集", 540, 125, { maxWidth: 660, size: 88, align: "center", weight: 900 });
+    ctx.restore();
+    panel(ctx, x, y, w, h, 25, null, tint(aqua, .6));
   }
 
   function header(ctx, recipe, accent) {
-    panel(ctx, 64, 62, 256, 48, 23, "#122f3c", tint(aqua, .59));
-    diamond(ctx, 90, 86, 8, aqua);
-    write(ctx, "儀式相手募集", 111, 86, { maxWidth: 181, size: 29, fill: aqua, weight: 800 });
-    write(ctx, label(recipe.place, "集合場所は相談"), 1016, 86,
-      { maxWidth: 535, size: 29, fill: accent, align: "right" });
-    write(ctx, label(recipe.jp, "儀式"), 540, 163,
-      { maxWidth: 952, size: 74, minSize: 46, align: "center", weight: 850 });
-    write(ctx, label(recipe.en), 540, 212, { maxWidth: 865, size: 28, align: "center", fill: muted, weight: 650 });
+    write(ctx, label(recipe.jp, "儀式"), 540, 145,
+      { maxWidth: 912, size: 64, minSize: 42, align: "center", weight: 850 });
+    write(ctx, label(recipe.en), 540, 200,
+      { maxWidth: 520, size: 28, align: "center", fill: muted, weight: 650 });
+    write(ctx, label(recipe.place, "集合場所は相談"), 996, 200,
+      { maxWidth: 188, size: 27, fill: accent, align: "right" });
   }
 
   function result(ctx, portrait, accent) {
@@ -198,30 +221,30 @@
       next += 1;
     }
     const secondLine = comment.slice(next).join("").trimStart();
-    write(ctx, firstLine.trimEnd(), x, y - (secondLine ? 14 : 0), { maxWidth, size, weight });
-    if (secondLine) write(ctx, secondLine, x, y + 14, { maxWidth, size, weight });
+    write(ctx, firstLine.trimEnd(), x, y - (secondLine ? 16 : 0), { maxWidth, size, weight });
+    if (secondLine) write(ctx, secondLine, x, y + 16, { maxWidth, size, weight });
   }
 
   function meeting(ctx, data, accent) {
     const x = 64;
     const y = 1051;
     const w = 952;
-    panel(ctx, x, y, w, 151, 24, "#0a192b", tint(aqua, .48));
+    panel(ctx, x, y, w, 151 + meetingExtra, 24, "#0a192b", tint(aqua, .48));
     const hasComment = Boolean(data.comment?.length);
-    const firstRule = y + (hasComment ? 44 : 75.5);
+    const firstRule = y + (hasComment ? 55 : 93.5);
     rule(ctx, x + 25, firstRule, x + w - 25, firstRule, tint(aqua, .22));
     const fields = [
-      ["Roblox ID", label(data.playerId, "未入力"), hasComment ? 23 : 39, aqua],
-      ["希望日時（JST）", label(data.when, "応相談"), hasComment ? 65 : 114, accent]
+      ["Roblox ID", label(data.playerId, "未入力"), hasComment ? 29 : 47, aqua],
+      ["希望日時（JST）", label(data.when, "応相談"), hasComment ? 82 : 140, accent]
     ];
     for (const [name, value, row, color] of fields) {
       write(ctx, name, x + 28, y + row, { maxWidth: 229, size: 27, fill: color });
       write(ctx, value, x + 265, y + row, { maxWidth: 658, size: 36, minSize: 23, weight: 750 });
     }
     if (hasComment) {
-      rule(ctx, x + 25, y + 87, x + w - 25, y + 87, tint(aqua, .22));
-      write(ctx, "コメント", x + 28, y + 119, { maxWidth: 229, size: 27, fill: aqua });
-      writeComment(ctx, data.comment, x + 265, y + 119, 658);
+      rule(ctx, x + 25, y + 109, x + w - 25, y + 109, tint(aqua, .22));
+      write(ctx, "コメント", x + 28, y + 145, { maxWidth: 229, size: 27, fill: aqua });
+      writeComment(ctx, data.comment, x + 265, y + 145, 658);
     }
   }
 
@@ -266,6 +289,9 @@
     const partnerIndex = 1 - ownIndex;
 
     background(ctx, accent);
+    recruitBanner(ctx, data.bannerArt);
+    ctx.save();
+    ctx.translate(0, bannerOffset);
     header(ctx, recipe, accent);
     result(ctx, portraits[0], accent);
     material(ctx, 64, ownIndex + 1, portraits[ownIndex + 1], materials[ownIndex] || "素材 1", aqua);
@@ -273,6 +299,8 @@
     role(ctx, 64, "募集主が出す素材", data.own, aqua);
     role(ctx, 552, "相手にお願い", data.partner, partnerAccent, "出せる人を募集");
     meeting(ctx, data, accent);
+    ctx.translate(0, meetingExtra);
     footer(ctx, data.communityLogo, data.creatorIcon);
+    ctx.restore();
   };
 })();
