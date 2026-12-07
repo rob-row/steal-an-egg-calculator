@@ -21,10 +21,12 @@ button, summary { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--ice); outline-offset: 4px; }
 .wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
 .top {
+  --masthead-art-height: clamp(10rem, 16vw, 15.5rem);
+  --masthead-fade-start: max(42%, calc(100% - 3 * var(--masthead-art-height)));
   border-bottom: 1px solid #325673;
   background:
-    linear-gradient(90deg, #050d22 0%, #050d22d9 22%, #050d224a 56%, transparent 77%),
-    url("./assets/site-masthead.webp") right bottom / auto clamp(14rem, 31vw, 29rem) no-repeat,
+    linear-gradient(90deg, #050d22 0% var(--masthead-fade-start), #050d22bd calc(var(--masthead-fade-start) + 5%), transparent calc(var(--masthead-fade-start) + 27%)),
+    url("./assets/site-masthead.webp") right 53% / auto var(--masthead-art-height) no-repeat,
     #050d22;
 }
 .brand {
@@ -33,16 +35,19 @@ button, summary { cursor: pointer; }
   align-items: center;
   gap: clamp(1rem, 2.25vw, 2rem);
   width: min(1500px, 100% - 2.5rem);
-  min-height: clamp(13rem, 29vw, 25rem);
+  min-height: clamp(9rem, 13vw, 12.25rem);
   margin-inline: auto;
-  padding-block: 1.4rem;
+  padding-block: 1rem;
   padding-inline-end: clamp(6rem, 19vw, 18rem);
 }
 .brand-home { border-radius: 50%; }
 .brand-logo {
   display: block;
-  width: clamp(5.5rem, 17vw, 14rem);
+  width: clamp(4.75rem, 7.5vw, 7rem);
   height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 51%;
   border-radius: 50%;
   box-shadow: 0 0 0 1px #94d8ff33, 0 0 2rem #378ce849;
 }
@@ -144,13 +149,13 @@ h1 { margin-bottom: .65rem; font-size: clamp(2rem, 6.5vw, 4.05rem); line-height:
   .wrap { width: calc(100% - 1.25rem); }
   .top {
     background-image: linear-gradient(90deg, #050d22 0%, #050d22e6 60%, #050d2259 100%), url("./assets/site-masthead.webp");
-    background-size: auto, auto 10.75rem;
+    background-size: auto, auto 9.25rem;
   }
   .brand {
     width: calc(100% - 1.25rem);
-    min-height: 8.5rem;
+    min-height: 7.25rem;
     gap: clamp(.55rem, 2.6vw, .95rem);
-    padding: .85rem 0;
+    padding: .6rem 0;
   }
   .brand-logo { width: clamp(3.6rem, 18vw, 6rem); }
   .brand-name { gap: .34rem; }

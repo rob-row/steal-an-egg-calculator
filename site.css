@@ -38,15 +38,22 @@ html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 .button.secondary:hover { background: #243657; border-color: #b2cafa; }
 .button.compact { min-height: 2.55rem; padding: .47rem .93rem; font-size: .875rem; white-space: nowrap; }
 .section-label { color: var(--accent); font-size: .875rem; font-weight: 800; letter-spacing: .12em; line-height: 1.4; }
-.update-banner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(.8rem, 2.7vw, 1.8rem); margin-top: 1.1rem; padding: clamp(1rem, 2.6vw, 1.65rem); border: 1px solid #80704f; border-radius: 1rem; background: linear-gradient(110deg, #222039, #11223b 68%, #162944); }
+.recent-updates { display: grid; gap: .9rem; margin-top: 1.4rem; }
+.recent-updates > h2 { font-size: clamp(1.12rem, 2.4vw, 1.55rem); }
+.update-banner { isolation: isolate; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(.8rem, 2.7vw, 1.8rem); min-height: 10.4rem; padding: clamp(1rem, 2.6vw, 1.65rem); overflow: hidden; border: 1px solid #80704f; border-radius: 1rem; background: linear-gradient(110deg, #222039, #11223b 68%, #162944); }
+.update-banner::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--update-art) right center / auto 18rem no-repeat; mask-image: linear-gradient(90deg, transparent 27%, #000 73%); opacity: .36; pointer-events: none; }
+.fusion-promo { --update-art: url("./fusion/assets/fusion-ritual-hero.webp"); }
+.update-behemoth { --update-art: url("./media/behemoth-update.webp"); }
+.update-behemoth::before { inset-inline-start: auto; width: min(100%, 27.75rem); background-position: right 35%; background-size: auto 37rem; mask-image: linear-gradient(90deg, transparent, #000 52%); }
+.update-source { color: #bdc9dc; font-size: .75rem; }
 .update-summary { display: grid; gap: .35rem; }
 .update-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .7rem; color: #ddcfec; font-size: .86rem; }
 .update-meta span { color: #ffda98; font-weight: 850; letter-spacing: .09em; white-space: nowrap; }
 .update-meta time { white-space: nowrap; }
-.update-summary h2 { color: #fff; font-size: clamp(1.7rem, 4vw, 2.65rem); font-weight: 850; letter-spacing: -.035em; }
-.update-summary p:last-child { color: #dbe5f7; text-wrap: pretty; }
-.update-summary p:last-child span { display: inline-block; white-space: nowrap; }
-.update-summary strong { color: #ffda98; }
+.update-summary h3 { color: #fff; font-size: clamp(1.7rem, 4vw, 2.65rem); font-weight: 850; letter-spacing: -.035em; }
+.update-summary .update-description { color: #dbe5f7; text-wrap: pretty; }
+.update-summary .update-description span { display: inline-block; white-space: nowrap; }
+.update-summary strong { color: #ffda98; white-space: nowrap; }
 .update-action.button.primary { gap: .45rem; background: #ffda98; color: #30210b; box-shadow: none; }
 .update-action.button.primary:hover { background: #ffedca; }
 .hero { isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; width: min(100% - 2.5rem, 76rem); margin: 1.25rem auto 0; border: 1px solid #334769; border-radius: 1.08rem; overflow: hidden; background: #0c1628; }
@@ -157,8 +164,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
   .brand-logo { width: 2rem; height: 2rem; }
   .brand small { font-size: .7rem; }
   .button.compact { min-height: 2.2rem; padding: .38rem .63rem; font-size: .84rem; }
-  .update-banner { grid-template-columns: minmax(0, 1fr); margin-top: .8rem; }
-  .update-action { justify-self: start; }
+  .update-banner { grid-template-columns: minmax(0, 1fr); }
+  .update-banner::before { background-size: auto 15rem; mask-image: linear-gradient(90deg, transparent 18%, #000 86%); opacity: .28; }
+  .update-behemoth::before { background-position: 83% 42%; background-size: auto 37rem; mask-image: linear-gradient(90deg, transparent 5%, #000 77%); }
+  .update-summary h3 { font-size: clamp(1.4rem, 5.4vw, 2.1rem); }
+  .update-action { justify-self: end; }
   .night-promo { grid-template-columns: 1fr; }
   .night-promo-art { grid-row: 1; aspect-ratio: 2 / 1; height: auto; }
   .content-grid { grid-template-columns: 1fr; gap: .9rem; }
@@ -186,26 +196,3 @@ html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
   *, *::before, *::after { transition-duration: .001ms !important; }
 }
 
-.content-card.fusion-promo {
-  display: block;
-  margin-top: 1.1rem;
-  border-color: #7968a6;
-  background:
-    linear-gradient(90deg, #15172bf5 15%, #15172be3 44%, #15172b33),
-    url("./fusion/assets/fusion-ritual-hero.webp") right 57% / auto 16rem no-repeat,
-    #15172b;
-}
-.content-card.fusion-promo:hover { border-color: #c3aaff; }
-.fusion-promo .card-body { align-items: flex-start; padding: clamp(1rem, 3vw, 1.55rem); }
-.fusion-promo h2 { font-size: clamp(1.2rem, 3vw, 1.9rem); font-weight: 850; }
-.fusion-promo .card-body > p:not(.fusion-update) { max-width: 31rem; color: #e0def3; }
-.fusion-promo .fusion-update {
-  margin: 0 0 .48rem;
-  padding: .15rem .48rem;
-  border: 1px solid #a98de6;
-  border-radius: .45rem;
-  color: #f4eaff;
-  background: #463567;
-  letter-spacing: .04em;
-}
-.fusion-promo .card-action { color: #dcccff; }

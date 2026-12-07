@@ -20,7 +20,7 @@
 
   function write(ctx, value, x, y, options) {
     const { maxWidth, size, minSize = Math.floor(size * .72), fill = white,
-      align = "left", weight = 700 } = options;
+      align = "left", baseline = "middle", weight = 700 } = options;
     if (!value) return;
     let fittingSize = size;
     ctx.font = weight + " " + fittingSize + "px " + font;
@@ -30,7 +30,7 @@
     }
     ctx.fillStyle = fill;
     ctx.textAlign = align;
-    ctx.textBaseline = "middle";
+    ctx.textBaseline = baseline;
     ctx.fillText(value, x, y, maxWidth);
   }
 
@@ -243,11 +243,13 @@
     write(ctx, "LINE OPENCHAT", 155, 1247,
       { maxWidth: 230, size: 20, fill: tint(muted, .58), weight: 700 });
     footerIcon(ctx, communityLogo, 84, 1240, 54);
-    write(ctx, "卵を盗む攻略・速報｜Steal an Egg", 155, 1275,
-      { maxWidth: 589, size: 31, weight: 750 });
-    footerIcon(ctx, creatorIcon, 775, 1248, 38);
-    write(ctx, "Powered by ロブ老", 996, 1267,
-      { maxWidth: 175, size: 22, fill: muted, align: "right", weight: 650 });
+    const baseline = "alphabetic";
+    const nameY = 1287;
+    write(ctx, "卵を盗む攻略・速報｜Steal an Egg", 155, nameY,
+      { maxWidth: 589, size: 31, baseline, weight: 750 });
+    footerIcon(ctx, creatorIcon, 775, 1260, 38);
+    write(ctx, "Powered by ロブ老", 996, nameY,
+      { maxWidth: 175, size: 22, fill: muted, align: "right", baseline, weight: 650 });
   }
 
   window.drawFusionRecruitPoster = function drawFusionRecruitPoster(canvas, data = {}) {
