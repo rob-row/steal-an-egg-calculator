@@ -1,0 +1,100 @@
+/* Shared by the hub, articles and tools. The landing pages keep their own artwork. */
+html { scroll-padding-top: 5rem; }
+body > :is(.skip-link,.skip):focus { z-index: 21; }
+.egg-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  color: #f1f5ff;
+  background: #080e1afa;
+  border-bottom: 1px solid #253752;
+  font: 700 .9rem/1.35 "Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,system-ui,sans-serif;
+}
+.egg-bar {
+  width: min(73rem,100% - 2.5rem);
+  margin-inline: auto;
+  min-height: 4.25rem;
+  display: flex;
+  align-items: center;
+  gap: clamp(.65rem,1.5vw,1.5rem);
+}
+.egg-header :is(a,button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.65rem;
+  text-decoration: none;
+  white-space: nowrap;
+  color: inherit;
+}
+.egg-header :focus-visible { outline: 2px solid #8af7e3; outline-offset: 2px; }
+.egg-header .egg-brand { gap: .6rem; font-size: 1rem; font-weight: 800; margin-right: auto; }
+.egg-brand img { display: block; width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 1px solid #527bb0; }
+.egg-brand small { display: block; margin-top: .13rem; color: #abc4dc; font-size: .72rem; }
+.egg-header .egg-home { gap: .32rem; color: #d9edff; }
+.egg-header .egg-line {
+  order: 1;
+  background: #8af7e3;
+  color: #082125;
+  border-radius: .64rem;
+  min-height: 2.5rem;
+  padding-inline: .85rem;
+  font-size: .875rem;
+  font-weight: 800;
+}
+.egg-header .egg-line:hover { background: #c0ffff; }
+.egg-header .egg-toggle { display: none; }
+#egg-nav { display: flex; align-items: center; gap: clamp(.65rem,1.5vw,1.5rem); }
+.egg-header .egg-home:hover, #egg-nav a:hover, .egg-header a[aria-current] { color: #8af7e3; }
+.egg-header a[aria-current] { text-decoration: underline; text-underline-offset: .47em; text-decoration-thickness: 2px; }
+.night-shortcuts { display: flex; gap: .8rem 1.25rem; align-items: baseline; flex-wrap: wrap; }
+.night-shortcuts a[href="#now"] { color: #ede5ff; font-size: .9rem; }
+@media (max-width: 66rem) {
+  html { scroll-padding-top: 4.25rem; }
+  .egg-bar { min-height: 3.75rem; width: calc(100% - 1.5rem); gap: .85rem; flex-wrap: wrap; }
+  .egg-header .egg-line { order: 0; }
+  #egg-nav { width: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .25rem; }
+  .egg-header[data-ready] .egg-toggle {
+    display: inline-flex;
+    width: 2.5rem;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .egg-toggle[aria-expanded="false"] svg path:last-child,
+  .egg-toggle[aria-expanded="true"] svg path:first-child,
+  .egg-header[data-ready] .egg-toggle[aria-expanded="false"] + #egg-nav { display: none; }
+  .egg-header[data-ready] #egg-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding: .65rem;
+    background: #0b1424;
+    max-height: calc(100dvh - 4rem);
+    overflow: auto;
+    border-block: 1px solid #253752;
+    box-shadow: 0 12px 20px #02091966;
+  }
+  #egg-nav a { min-height: 2.85rem; border-radius: .4rem; background: #142339; }
+  #egg-nav a:last-child:nth-child(odd) { grid-column: 1/-1; }
+  .egg-header:not([data-ready]) { position: static; }
+}
+@media (max-width: 30rem) {
+  .egg-bar { width: calc(100% - 1.1rem); gap: clamp(.4rem,2.6vw,.8rem); }
+  .egg-header .egg-brand { gap: .4rem; font-size: .875rem; }
+  .egg-brand small { font-size: .655rem; }
+  .egg-brand img { width: 1.9rem; height: 1.9rem; }
+  .egg-header .egg-line { font-size: .79rem; padding-inline: .6rem; min-height: 2.3rem; }
+  .egg-header .egg-home { font-size: .82rem; gap: .23rem; }
+}
+@media (max-width: 22.75rem) {
+  .egg-header .egg-home svg { display: none; }
+  .egg-bar { gap: .45rem; }
+  .egg-header .egg-brand img { width: 1.6rem; height: 1.6rem; }
+  .egg-header .egg-line { padding-inline: .44rem; }
+}
+@media (max-width: 19.8rem) {
+  .egg-header .egg-brand span { display: none; }
+}
+@media print { .egg-header { display: none; } }

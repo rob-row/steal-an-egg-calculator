@@ -120,7 +120,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 .coverage-item:last-child { border-left-color: #ab96ff; }
 .coverage-item h3 { font-size: 1.18rem; }
 .coverage-item p { margin-top: .55rem; color: var(--muted); }
-#community { padding-top: 0; }
+.hub #community { padding-top: 0; }
 .community-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 17rem); align-items: center; gap: clamp(1.6rem,4vw,4rem); padding: clamp(1.3rem,5vw,3.4rem); border: 1px solid #447777; border-radius: 1.15rem; background: radial-gradient(ellipse at 0% 0%,#193940,#101b31 72%); }
 .community-copy { display: grid; gap: .6rem; }
 .community-copy h2 { margin: 0; font-size: clamp(1.45rem, 3.5vw, 2.45rem); font-weight: 850; letter-spacing: -.045em; text-wrap: balance; }

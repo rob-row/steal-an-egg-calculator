@@ -14,18 +14,36 @@
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="night-guide.mjs"></script>
   <script type="module" src="platform-tabs.mjs"></script>
+<link rel="stylesheet" href="../egg-header.css">
+  <script src="../egg-header.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">本文へ</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="../" aria-label="卵を盗む攻略・速報 トップページへ">
-        <img src="assets/openchat-icon.webp" width="36" height="36" alt="">
-        <span>卵を盗む攻略・速報</span>
+  <header class="egg-header">
+    <div class="egg-bar">
+      <a class="egg-brand" href="../" aria-label="卵を盗む×AI トップ">
+        <img src="../media/openchat-icon.webp" width="36" height="36" alt="">
+        <span>卵を盗む×AI<small>LINEオープンチャット</small></span>
       </a>
-      <nav aria-label="ページ内ナビゲーション">
-        <a href="#now">今のおすすめ</a>
-        <a href="#steps">使い方</a>
+      <a class="egg-home" href="../">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/>
+        </svg>トップ
+      </a>
+      <a class="egg-line" href="#community">LINEに参加</a>
+      <button type="button" class="egg-toggle" aria-expanded="false" aria-controls="egg-nav" aria-label="サイトメニュー">
+        <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 5h18M3 12h18M3 19h18"/><path d="M5 5l14 14M5 19 19 5"/>
+        </svg>
+      </button>
+      <nav id="egg-nav" aria-label="卵を盗む 攻略とツール">
+        <a href="../#alerts">卵通知</a>
+        <a href="../#overseas">海外速報</a>
+        <a href="../fusion/">儀式募集</a>
+        <a href="../update-16/">バウンティ攻略</a>
+        <a href="../iphone-night-guide/" aria-current="page">深夜サーバー</a>
+        <a href="../guide/">変異攻略</a>
+        <a href="../calculator/">交換計算機</a>
       </nav>
     </div>
   </header>
@@ -36,7 +54,10 @@
           <div class="hero-label"><span class="game-name">STEAL AN EGG</span><span class="platform-label">iPhone / Android</span></div>
           <h1 id="title"><strong>卵争奪戦は、</strong><span>入る部屋から。</span></h1>
           <p>世界の深夜を手がかりに、ライバルが少ないサーバーを探す。狙い目の見分け方から、スマホでの入り方まで。</p>
-          <a class="button guide-button" href="#steps">スマホ別の操作手順へ</a>
+          <div class="night-shortcuts">
+            <a class="button guide-button" href="#steps">スマホ別の操作手順へ</a>
+            <a href="#now">今のおすすめ</a>
+          </div>
         </div>
         <section class="night-panel" id="now" aria-labelledby="now-heading">
           <div class="night-heading">
@@ -202,7 +223,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="community">
+      <div class="community" id="community">
         <img class="community-icon" src="assets/openchat-icon.webp" width="112" height="112" alt="">
         <div class="community-copy">
           <p>LINEオープンチャット</p>

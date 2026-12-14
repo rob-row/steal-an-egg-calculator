@@ -207,7 +207,38 @@
 @media (max-width: 520px) {
   .openchat-panel { grid-template-columns: 1fr; text-align: center; }
 }
-</style></head><body><main><nav class="calculator-nav" aria-label="サイト内ナビゲーション"><a class="calculator-back" href="../"><span aria-hidden="true">‹</span>トップへ戻る</a></nav><header class="hero"><div class="hero-banner"><h1><img class="hero-frame" src="../title-banner.webp" width="1360" height="454" alt="卵を盗む攻略・速報｜Steal an Egg"></h1></div><p>雪の結晶と欠片の所持数から、手に入る変異数を計算します。</p><p class="developer-credit">この計算機は、<strong>ロブ老</strong>が開発しました。</p><p class="developer-community"><a class="openchat-credit-link" href="https://line.me/ti/g2/Vex_W-nC8igstI2lNvJKBT44yi4Y3XBZ4LYG_g?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer"><span class="openchat-credit-label">LINEオープンチャット</span><span class="openchat-room-name">卵を盗む攻略・速報｜Steal an Egg</span></a></p><div class="equal-mini" aria-label="交換後にそろう数の目安"><span>交換後にそろう数</span><output id="autoCount" aria-live="polite">3個ずつ</output></div></header>
+</style><link rel="stylesheet" href="../egg-header.css">
+  <script src="../egg-header.js" defer></script>
+</head><body>
+  <header class="egg-header">
+    <div class="egg-bar">
+      <a class="egg-brand" href="../" aria-label="卵を盗む×AI トップ">
+        <img src="../media/openchat-icon.webp" width="36" height="36" alt="">
+        <span>卵を盗む×AI<small>LINEオープンチャット</small></span>
+      </a>
+      <a class="egg-home" href="../">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/>
+        </svg>トップ
+      </a>
+      <a class="egg-line" href="#community">LINEに参加</a>
+      <button type="button" class="egg-toggle" aria-expanded="false" aria-controls="egg-nav" aria-label="サイトメニュー">
+        <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 5h18M3 12h18M3 19h18"/><path d="M5 5l14 14M5 19 19 5"/>
+        </svg>
+      </button>
+      <nav id="egg-nav" aria-label="卵を盗む 攻略とツール">
+        <a href="../#alerts">卵通知</a>
+        <a href="../#overseas">海外速報</a>
+        <a href="../fusion/">儀式募集</a>
+        <a href="../update-16/">バウンティ攻略</a>
+        <a href="../iphone-night-guide/">深夜サーバー</a>
+        <a href="../guide/">変異攻略</a>
+        <a href="../calculator/" aria-current="page">交換計算機</a>
+      </nav>
+    </div>
+  </header>
+  <main><header class="hero"><div class="hero-banner"><h1><img class="hero-frame" src="../title-banner.webp" width="1360" height="454" alt="卵を盗む攻略・速報｜Steal an Egg"></h1></div><p>雪の結晶と欠片の所持数から、手に入る変異数を計算します。</p><p class="developer-credit">この計算機は、<strong>ロブ老</strong>が開発しました。</p><p class="developer-community"><a class="openchat-credit-link" href="https://line.me/ti/g2/Vex_W-nC8igstI2lNvJKBT44yi4Y3XBZ4LYG_g?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer"><span class="openchat-credit-label">LINEオープンチャット</span><span class="openchat-room-name">卵を盗む攻略・速報｜Steal an Egg</span></a></p><div class="equal-mini" aria-label="交換後にそろう数の目安"><span>交換後にそろう数</span><output id="autoCount" aria-live="polite">3個ずつ</output></div></header>
 <section class="panel inventory-panel" aria-labelledby="inventory-heading"><h2 id="inventory-heading" class="section-heading "><span class="section-kicker">01 / INVENTORY</span><span class="section-title">現在の所持数</span></h2><div class="control"><label for="snow">❄️ 所持している雪の結晶</label><input id="snow" type="number" min="0" step="1" inputmode="numeric" value="10000" aria-label="雪の結晶の個数"></div><div class="inventory-groups">
   <section class="inventory-group" aria-labelledby="owned-fragments-heading">
     <h3 id="owned-fragments-heading" class="inventory-subheading">所持している欠片</h3>
@@ -222,7 +253,7 @@
 <section class="panel" id="result-panel" aria-labelledby="gain-heading"><h2 id="gain-heading" class="section-heading "><span class="section-kicker">03 / RESULTS</span><span class="section-title">手に入る量</span></h2><div class="gain-summary"><div><strong id="gain-total-label">手に入る変異の合計</strong><span class="small" id="gain-after-total">交換後の変異の合計：9個</span></div><output id="totalCount" aria-live="polite">9個</output></div><div id="mutations"></div><div class="note small" style="margin-top:12px">「−」「＋」で新たに入手する変異の数を調整できます。交換に使う雪と欠片は新規分だけで計算します。自動配分は所持済みの変異を含め、交換後に3種類がそろう最大の数を求めます。</div></section>
 <section class="panel detail-panel" aria-labelledby="plan-heading"><h2 id="plan-heading" class="section-heading "><span class="section-kicker">04 / DETAILS</span><span class="section-title">計画の詳細</span></h2><p class="detail-intro">変異ごとに、所持している欠片の使用・追加交換・雪の消費を確認できます。</p><div id="plan" class="plan-cards"></div><div id="plan-summary" class="plan-summary"></div><div class="btns"><button id="copy" class="secondary">計算結果をコピー</button></div></section>
 <section class="panel" aria-labelledby="guide-title"><h2 id="guide-title" class="section-heading "><span class="section-kicker">05 / MUTATIONS</span><span class="section-title">Tundraの変異一覧</span></h2><figure class="guide-figure"><img id="mutation-guide-image" alt="アークティック、フロストバイト、オーロラの説明画像" width="720" height="960" loading="lazy"><div class="guide-multipliers"><div>アークティック<br>(Arctic)<strong>×2.8</strong></div><div>フロストバイト<br>(Frostbite)<strong>×3.0</strong></div><div>オーロラ<br>(Aurora)<strong>×3.2</strong></div></div><figcaption>2026-12-04提供の「MUTATION MULTIPLIERS」一覧と、倍率・必要欠片数・付与成功率100%が3種とも一致。公式の更新やゲーム内の表示を優先してください。</figcaption></figure></section>
-<section class="panel openchat-panel" aria-labelledby="openchat-title">
+<section id="community" class="panel openchat-panel" aria-labelledby="openchat-title">
   <div>
     <p class="openchat-kicker">LINEオープンチャット</p>
     <h2 id="openchat-title">卵を盗む×AI</h2>
