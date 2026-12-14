@@ -64,6 +64,9 @@ body:has(#fusion-recruit-dialog[open]) { overflow: hidden; }
   font-size: 1rem;
 }
 .fusion-recruit-fields input[type="datetime-local"]::-webkit-date-and-time-value { text-align: left; }
+.fusion-recruit-hint { margin: -.5rem 0 0; color: var(--muted); font-size: .83rem; }
+#fusion-recruit-date-error { color: #ffb9bd; font-size: .86rem; font-weight: 500; }
+#fusion-recruit-date-error:empty { display: none; }
 .fusion-recruit-fields fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .fusion-recruit-fields legend { padding: 0 0 .35rem; }
 .fusion-recruit-role-options { display: grid; gap: .4rem; }

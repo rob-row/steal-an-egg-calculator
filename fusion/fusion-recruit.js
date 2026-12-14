@@ -7,6 +7,7 @@ function createFusionRecruitDialog(icons, onVisibilityChange) {
   const time = document.getElementById("fusion-recruit-time");
   const date = document.getElementById("fusion-recruit-date");
   const dateField = document.getElementById("fusion-recruit-date-field");
+  const dateError = document.getElementById("fusion-recruit-date-error");
   const commentInput = document.getElementById("fusion-recruit-comment");
   const commentCount = document.getElementById("fusion-recruit-comment-count");
   const commentLimit = Number(commentInput.dataset.maxLength);
@@ -22,7 +23,7 @@ function createFusionRecruitDialog(icons, onVisibilityChange) {
   const submit = document.getElementById("fusion-recruit-submit");
   const download = document.getElementById("fusion-recruit-download");
   const japanTime = new Intl.DateTimeFormat("ja-JP", {
-    timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", weekday: "short",
+    timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric", weekday: "short",
     hour: "2-digit", minute: "2-digit", hourCycle: "h23"
   });
   const loaded = new Map();
@@ -74,11 +75,28 @@ function createFusionRecruitDialog(icons, onVisibilityChange) {
     return characters;
   }
 
-  function updateInputs() {
+  function validateDate() {
     const scheduled = time.value === "scheduled";
     dateField.hidden = !scheduled;
     date.disabled = !scheduled;
     date.required = scheduled;
+    let error = "";
+    if (scheduled) {
+      // The picker uses wall-clock minutes. Always use Japan time, including on devices abroad.
+      const now = Date.now();
+      const nextMinute = (Math.floor(now / 60000) + 1) * 60000;
+      date.min = new Date(nextMinute + 9 * 3600000).toISOString().slice(0, 16);
+      if (date.value && !(Date.parse(date.value + "+09:00") > now)) {
+        error = "今より後の日時を選んでね。すぐ遊ぶなら「今から」を選べます。";
+      }
+    }
+    date.setCustomValidity(error);
+    if (dateError) dateError.textContent = error;
+    date.setAttribute("aria-invalid", String(Boolean(error)));
+  }
+
+  function updateInputs() {
+    validateDate();
     const id = player.value.trim();
     player.setCustomValidity(player.value && !/^@?[A-Za-z0-9_]{3,20}$/.test(id)
       ? "Robloxのユーザー名を半角英数字とアンダースコアで3〜20文字入力してください。" : "");
@@ -91,8 +109,8 @@ function createFusionRecruitDialog(icons, onVisibilityChange) {
   function whenText() {
     if (time.value === "now") return "今から";
     if (time.value !== "scheduled") return "相談して決める";
-    const value = new Date(date.value + "+09:00");
-    return Number.isNaN(value.getTime()) ? "日時を入力" : japanTime.format(value) + " JST";
+    if (!date.value || !date.validity.valid) return "日時を選んでね";
+    return japanTime.format(new Date(date.value + "+09:00")) + " JST";
   }
 
   function render(request) {
@@ -108,7 +126,7 @@ function createFusionRecruitDialog(icons, onVisibilityChange) {
     drawFusionRecruitPoster(canvas, { recipe, portraits, communityLogo, creatorIcon, bannerArt, playerId, when, comment, own, partner });
     canvas.setAttribute("aria-label", "儀式募集。" + recipe.jp + "の募集画像。募集主が出す素材 " + own.join(" と ")
       + "。相手にお願いする素材 " + partner.join(" と ") + "。希望日時 " + when
-      + "。Roblox ID " + (playerId || "入力待ち") + "。"
+      + "。Robloxユーザー名 " + (playerId || "入力待ち") + "。"
       + (comment.length ? "コメント " + comment.join("") + "。" : "")
       + "卵を盗む攻略・速報｜Steal an Egg。制作 ロブ老。");
   }
@@ -163,6 +181,7 @@ function createFusionRecruitDialog(icons, onVisibilityChange) {
   }
 
   form.addEventListener("input", updatePreview);
+  date.addEventListener("focus", validateDate);
   commentInput.addEventListener("compositionend", updatePreview);
 
   form.addEventListener("submit", (event) => {
@@ -221,8 +240,8 @@ function createFusionRecruitDialog(icons, onVisibilityChange) {
       const ids = [recipe.id, ...recipe.materials.map(([id]) => id)];
       const [portraits, communityLogo, creatorIcon, bannerArt] = await Promise.all([
         Promise.all(ids.map(loadPortrait)),
-        loadImage("./assets/openchat-icon.webp"),
-        loadImage("./assets/roburo-icon.webp"),
+        loadImage("../media/openchat-ai.svg").catch(() => null),
+        loadImage("./assets/roburo-icon.webp").catch(() => null),
         loadImage("./assets/recruit-banner.webp").catch(() => null)
       ]);
       if (active !== request || !dialog.open) return;

@@ -98,3 +98,21 @@ body > :is(.skip-link,.skip):focus { z-index: 21; }
   .egg-header .egg-brand span { display: none; }
 }
 @media print { .egg-header { display: none; } }
+
+/* Keep the room name and the steps to enable alerts together on all six pages. */
+#community .egg-destination { margin-top: .35rem; min-width: 0; }
+#community .egg-destination > span {
+  display: block; color: #a8bdd4; font-size: .79rem; font-weight: 600; line-height: 1.6;
+}
+#community .egg-destination p { margin: .12rem 0 0; }
+#community .egg-steps, .invite-dialog .egg-steps {
+  margin: .4rem 0 0; color: #d3e4f8; font-size: .91rem; line-height: 1.75;
+  font-weight: 500; letter-spacing: 0; text-wrap: pretty;
+}
+#community .egg-steps strong, .invite-dialog .egg-steps strong {
+  color: #8af0df; font-size: .95rem; font-weight: 750; display: block;
+}
+.egg-steps span { display: inline-block; max-width: 100%; }
+.invite-dialog .egg-steps { font-size: .86rem; margin: 0; }
+.egg-how { display: inline-flex; gap: .5rem; align-items: center; min-height: 2.8rem; color: #8af0df; font-weight: 750; }
+.egg-how:hover { text-decoration: underline; text-underline-offset: .24em; }

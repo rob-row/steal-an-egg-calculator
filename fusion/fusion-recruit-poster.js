@@ -234,7 +234,7 @@
     const firstRule = y + (hasComment ? 55 : 93.5);
     rule(ctx, x + 25, firstRule, x + w - 25, firstRule, tint(aqua, .22));
     const fields = [
-      ["Roblox ID", label(data.playerId, "未入力"), hasComment ? 29 : 47, aqua],
+      ["Robloxユーザー名", label(data.playerId, "未入力"), hasComment ? 29 : 47, aqua],
       ["希望日時（JST）", label(data.when, "応相談"), hasComment ? 82 : 140, accent]
     ];
     for (const [name, value, row, color] of fields) {
@@ -249,10 +249,11 @@
   }
 
   function footerIcon(ctx, image, x, y, size) {
+    if (!image?.naturalWidth) return;
     ctx.save();
     panel(ctx, x, y, size, size, size / 2, "#122236", tint(aqua, .42));
     ctx.clip();
-    if (image?.naturalWidth) ctx.drawImage(image, x, y, size, size);
+    ctx.drawImage(image, x, y, size, size);
     ctx.restore();
   }
 
@@ -263,12 +264,13 @@
     seam.addColorStop(1, tint(aqua, .04));
     rule(ctx, 64, 1220, 1016, 1220, seam, 2);
 
-    write(ctx, "LINE OPENCHAT", 155, 1247,
+    const communityX = communityLogo?.naturalWidth ? 155 : 84;
+    write(ctx, "LINE OPENCHAT", communityX, 1247,
       { maxWidth: 230, size: 20, fill: tint(muted, .58), weight: 700 });
     footerIcon(ctx, communityLogo, 84, 1240, 54);
     const baseline = "alphabetic";
     const nameY = 1287;
-    write(ctx, "卵を盗む攻略・速報｜Steal an Egg", 155, nameY,
+    write(ctx, "卵を盗む攻略・速報｜Steal an Egg", communityX, nameY,
       { maxWidth: 589, size: 31, baseline, weight: 750 });
     footerIcon(ctx, creatorIcon, 775, 1260, 38);
     write(ctx, "Powered by ロブ老", 996, nameY,
